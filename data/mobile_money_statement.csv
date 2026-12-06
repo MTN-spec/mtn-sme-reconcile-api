@@ -1,0 +1,93 @@
+record_id,date,transaction_type,counterparty,counterparty_number,amount,currency,reference
+M-0001,2026-11-01,Merchant payment received,Mbare Bakery,078X XXX 460,554.21,USD,GOODS
+M-0002,2026-11-03,Merchant payment received,BEITBRIDGE FRGHT AGNTS,077X XXX 490,81.94,USD,ACC SETTLEMENT
+M-0003,2026-11-04,Merchant payment received,KWEKWE MTR REPAIRS,077X XXX 248,116.78,USD,inv 1124
+M-0004,2026-11-05,Merchant payment received,Gokwe Cotton,078X XXX 018,342.68,USD,
+M-0005,2026-11-05,Merchant payment received,Shingai Stationery,078X XXX 755,118.99,USD,1257
+M-0006,2026-11-06,Merchant payment received,GOKWE COTTON,078X XXX 734,845.08,USD,NOV ORDER
+M-0007,2026-11-06,Transaction fee,Mobile money provider,,-2.92,USD,FEE
+M-0008,2026-11-06,Payment sent,Office Rent - Kopje Plaza,,-24170.96,ZiG,NOV
+M-0009,2026-11-07,Merchant payment received,BB FREIGHT,078X XXX 218,267.04,USD,1197
+M-0010,2026-11-07,Merchant payment received,Lupane Crafts Centre,078X XXX 910,902.54,USD,GOODS
+M-0011,2026-11-07,Transaction fee,Mobile money provider,,-17.95,ZiG,FEE
+M-0012,2026-11-07,Merchant payment received,R TSHUMA,077X XXX 143,553.33,USD,PAYMENT
+M-0013,2026-11-07,Merchant payment received,RUTENDO FASHIONS,078X XXX 348,478.98,ZiG,inv 1045
+M-0014,2026-11-07,Merchant payment received,Vimbai Evnt Hire,077X XXX 042,233.57,USD,1251
+M-0015,2026-11-08,Merchant payment received,B/Bridge Freight,077X XXX 248,297.89,USD,GOODS
+M-0016,2026-11-08,Merchant payment received,Kdm Welding,078X XXX 755,569.44,USD,ACC SETTLEMENT
+M-0017,2026-11-08,Merchant payment received,Vimbai Events,077X XXX 787,1306.44,ZiG,INV-2026-1215
+M-0018,2026-11-09,Merchant payment received,Gokwe Cotton Growers Assoc,078X XXX 707,419.69,USD,PAYMENT
+M-0019,2026-11-09,Merchant payment received,KWEKWE MOTOR,078X XXX 711,1830.95,USD,
+M-0020,2026-11-09,Merchant payment received,Tafara Hardware,078X XXX 234,23302.92,ZiG,INV-1173
+M-0021,2026-11-10,Merchant payment received,MAKOMO DRVNG SCHOOL,078X XXX 500,8087.37,ZiG,PAYMENT
+M-0022,2026-11-10,Transaction fee,Mobile money provider,,-0.90,USD,FEE
+M-0023,2026-11-10,Merchant payment received,RUTENDO FASHIONS,077X XXX 481,857.87,ZiG,ACC SETTLEMENT
+M-0024,2026-11-10,Merchant payment received,Vimbai Events,078X XXX 699,36.71,USD,inv 1182
+M-0025,2026-11-11,Merchant payment received,Batsirai Uniforms,078X XXX 494,738.85,USD,NOV ORDER
+M-0026,2026-11-11,Merchant payment received,NEW HOPE TRADING,077X XXX 332,4486.51,ZiG,ORDER
+M-0027,2026-11-11,Merchant payment received,R Mapfumo,077X XXX 669,42412.32,ZiG,
+M-0028,2026-11-11,Payment sent,Salaries November,,-2111.66,USD,NOV
+M-0029,2026-11-11,Merchant payment received,V MARAMBA,078X XXX 371,23.10,USD,INV-1182
+M-0030,2026-11-12,Transaction fee,Mobile money provider,,-17.78,ZiG,FEE
+M-0031,2026-11-12,Merchant payment received,SHINGAI STAT,077X XXX 773,271.38,USD,
+M-0032,2026-11-12,Merchant payment received,T MUZENDA,077X XXX 385,98.48,USD,ACC SETTLEMENT
+M-0033,2026-11-12,Merchant payment received,V Maramba,078X XXX 765,31047.42,ZiG,INV-2026-1156
+M-0034,2026-11-12,Merchant payment received,V Maramba,078X XXX 387,149.56,USD,GOODS
+M-0035,2026-11-12,Merchant payment received,Vimbai Evnt Hire,077X XXX 809,444.98,USD,
+M-0036,2026-11-13,Merchant payment received,Gwr Agro,077X XXX 643,1406.69,USD,
+M-0037,2026-11-13,Merchant payment received,Makomo Driving,077X XXX 283,805.98,USD,INV-2026-1181
+M-0038,2026-11-13,Merchant payment received,T Muzenda,078X XXX 166,1017.90,USD,INV-1163
+M-0039,2026-11-13,Merchant payment received,VIMBAI EVENT HIRE,077X XXX 540,54.56,USD,INV1105
+M-0040,2026-11-14,Merchant payment received,TAFARA HARDWARE,077X XXX 123,179.24,USD,NOV ORDER
+M-0041,2026-11-14,Merchant payment received,Tafara Hardwre,078X XXX 826,178.32,USD,INV-1271
+M-0042,2026-11-15,Merchant payment received,MASVINGO BLDG CENTRE,078X XXX 417,1010.67,USD,INV1028
+M-0043,2026-11-15,Merchant payment received,MBARE BKRY,078X XXX 482,25377.40,ZiG,PAYMENT
+M-0044,2026-11-15,Merchant payment received,MSV BUILDING,078X XXX 618,190.15,USD,INV-2026-1224
+M-0045,2026-11-15,Merchant payment received,Ruwa Building Sup,078X XXX 827,220.00,USD,GOODS
+M-0046,2026-11-15,Merchant payment received,SHINGAI STATIONERS,077X XXX 574,63413.12,ZiG,GOODS
+M-0047,2026-11-15,Merchant payment received,Shingai Stationery,078X XXX 077,152.90,USD,GOODS
+M-0048,2026-11-15,Merchant payment received,Tafara Hware,078X XXX 427,194.12,USD,PAYMENT
+M-0049,2026-11-16,Merchant payment received,KWEKWE MOTOR,077X XXX 721,68.13,USD,GOODS
+M-0050,2026-11-16,Merchant payment received,Makomo Ds,078X XXX 668,68.15,USD,
+M-0051,2026-11-16,Transaction fee,Mobile money provider,,-13.45,ZiG,FEE
+M-0052,2026-11-16,Transaction fee,Mobile money provider,,-16.28,ZiG,FEE
+M-0053,2026-11-16,Merchant payment received,VIMBAI EVNT HIRE,077X XXX 569,1704.16,USD,NOV ORDER
+M-0054,2026-11-17,Merchant payment received,CHIPOS TUCKSHOP,078X XXX 822,326.84,USD,inv 1003
+M-0055,2026-11-17,Merchant payment received,MASVINGO BLDG CENTRE,078X XXX 575,17.39,USD,
+M-0056,2026-11-17,Merchant payment received,RUTENDO FASHIONS,077X XXX 474,54.28,USD,NOV ORDER
+M-0057,2026-11-17,Merchant payment received,VIMBAI EVENT HIRE,077X XXX 117,40423.86,ZiG,
+M-0058,2026-11-18,Merchant payment received,MAKOMO DS,078X XXX 874,4274.42,ZiG,NOV ORDER
+M-0059,2026-11-18,Merchant payment received,N MAKONI,077X XXX 665,1156.77,USD,INV1123
+M-0060,2026-11-19,Merchant payment received,MASVINGO BLDG CENTRE,077X XXX 583,462.54,USD,NOV ORDER
+M-0061,2026-11-19,Merchant payment received,Ruwa Building,077X XXX 940,298.80,USD,
+M-0062,2026-11-20,Merchant payment received,RUWA BUILDING SUP,077X XXX 966,280.43,USD,inv 1082
+M-0063,2026-11-20,Merchant payment received,RUWA BUILDING SUP,077X XXX 704,2696.14,ZiG,ACC SETTLEMENT
+M-0064,2026-11-20,Merchant payment received,Shingai Stationers,078X XXX 783,364.38,USD,
+M-0065,2026-11-20,Merchant payment received,Shingai Stationery,077X XXX 209,926.92,USD,INV1130
+M-0066,2026-11-20,Merchant payment received,Tinashe Phone Repairs,078X XXX 884,471.49,USD,GOODS
+M-0067,2026-11-21,Merchant payment received,Tafara Hware,078X XXX 536,319.16,USD,INV-1180
+M-0068,2026-11-22,Merchant payment received,BATSIRAI,078X XXX 436,60899.13,ZiG,
+M-0069,2026-11-22,Merchant payment received,Batsirai Sch Uniforms,078X XXX 833,348.85,USD,PAYMENT
+M-0070,2026-11-22,Merchant payment received,Gokwe Cotton,077X XXX 390,298.63,USD,
+M-0071,2026-11-22,Merchant payment received,S Chipunza,078X XXX 192,59141.31,ZiG,1319
+M-0072,2026-11-23,Merchant payment received,LUPANE CRAFT,077X XXX 816,391.82,USD,GOODS
+M-0073,2026-11-23,Merchant payment received,Lupane Crafts Centre,077X XXX 803,33769.78,ZiG,PAYMENT
+M-0074,2026-11-23,Merchant payment received,Masvingo Bld Center,078X XXX 908,1430.01,USD,
+M-0075,2026-11-23,Merchant payment received,NYASHA BEAUTY,077X XXX 495,21742.43,ZiG,PAYMENT
+M-0076,2026-11-24,Merchant payment received,B/Bridge Freight,077X XXX 454,374.78,USD,
+M-0077,2026-11-24,Merchant payment received,B/Bridge Freight,078X XXX 346,34452.63,ZiG,ACC SETTLEMENT
+M-0078,2026-11-24,Merchant payment received,Gweru Agro Sup,078X XXX 131,2217.38,USD,INV-1092
+M-0079,2026-11-24,Merchant payment received,Makomo Driving,078X XXX 641,174.29,USD,INV-1308
+M-0080,2026-11-24,Transaction fee,Mobile money provider,,-1.51,USD,FEE
+M-0081,2026-11-24,Merchant payment received,Tinashe Phone Repairs,078X XXX 023,1886.20,ZiG,
+M-0082,2026-11-25,Merchant payment received,Beitbridge Frght Agnts,078X XXX 225,5916.09,ZiG,inv 1068
+M-0083,2026-11-25,Merchant payment received,Gokwe Cotton Growers Assoc,078X XXX 931,234.93,USD,ACC SETTLEMENT
+M-0084,2026-11-25,Merchant payment received,Kdm Welding,078X XXX 690,112.86,USD,
+M-0085,2026-11-25,Merchant payment received,Tafara Hardware,078X XXX 959,1108.47,USD,
+M-0086,2026-11-26,Merchant payment received,MASVINGO BLD CENTER,077X XXX 812,998.20,USD,PAYMENT
+M-0087,2026-11-26,Merchant payment received,MSV BUILDING,078X XXX 700,101.42,USD,INV-2026-1227
+M-0088,2026-11-26,Merchant payment received,N MAKONI,077X XXX 480,517.65,USD,PAYMENT
+M-0089,2026-11-27,Merchant payment received,MBARE BKRY,077X XXX 079,3750.38,ZiG,INV-2026-1296
+M-0090,2026-11-27,Merchant payment received,Ruwa Building Sup,077X XXX 131,4765.29,ZiG,PAYMENT
+M-0091,2026-11-28,Merchant payment received,BEITBRIDGE FRGHT AGNTS,078X XXX 217,9114.00,ZiG,
+M-0092,2026-11-28,Transaction fee,Mobile money provider,,-70.25,ZiG,FEE

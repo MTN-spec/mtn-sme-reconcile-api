@@ -1,0 +1,167 @@
+invoice_id,invoice_date,customer_name,description,currency,amount,due_date
+INV-2026-1003,2026-11-17,Chipo's Tuckshop,Stationery order,USD,326.84,2026-12-01
+INV-2026-1006,2026-11-16,Mutasa Builders (Pvt) Ltd,Cleaning supplies,USD,1854.56,2026-11-30
+INV-2026-1008,2026-11-23,Ndlovu General Dealer,Spare parts,USD,385.83,2026-12-07
+INV-2026-1009,2026-11-24,Ndlovu General Dealer,Spare parts,USD,385.83,2026-12-07
+INV-2026-1010,2026-11-07,Tafara Hardware,Groceries stock,USD,179.24,2026-11-21
+INV-2026-1013,2026-11-02,Kudzai Fresh Produce,Hardware order,USD,1803.80,2026-11-16
+INV-2026-1015,2026-11-19,Sunrise Poultry Co-op,Timber order,ZiG,27157.26,2026-12-03
+INV-2026-1017,2026-11-01,Mbare Bakery,Plumbing fittings,USD,554.21,2026-11-15
+INV-2026-1019,2026-11-04,Zvishavane Auto Spares,Hardware order,USD,199.97,2026-11-18
+INV-2026-1022,2026-11-23,Nyasha Beauty Salon,Catering supplies,ZiG,18322.57,2026-12-07
+INV-2026-1025,2026-11-22,Gweru Agro Supplies,Hardware order,USD,73.43,2026-12-06
+INV-2026-1026,2026-11-13,Rufaro Pharmacy,Stationery order,USD,2222.90,2026-11-27
+INV-2026-1028,2026-11-14,Masvingo Building Centre,Groceries stock,USD,1490.60,2026-11-28
+INV-2026-1030,2026-11-19,Tendai Electrical Services,Groceries stock,USD,613.06,2026-12-03
+INV-2026-1032,2026-11-06,Chiedza Catering,Stationery order,USD,64.87,2026-11-20
+INV-2026-1033,2026-11-14,Hwange Mining Supplies,Building materials,USD,364.34,2026-11-28
+INV-2026-1034,2026-11-22,Batsirai School Uniforms,Printing job,USD,2200.63,2026-12-06
+INV-2026-1037,2026-11-04,Kwekwe Motor Repairs,Spare parts,USD,1830.95,2026-11-18
+INV-2026-1039,2026-11-10,Shingai Stationers,Printing job,USD,2323.31,2026-11-24
+INV-2026-1040,2026-11-04,Marondera Feeds,Building materials,ZiG,6047.22,2026-11-18
+INV-2026-1043,2026-11-05,Lupane Craft Centre,Plumbing fittings,USD,902.54,2026-11-19
+INV-2026-1045,2026-11-05,Rutendo Fashions,Cleaning supplies,ZiG,1336.85,2026-11-19
+INV-2026-1046,2026-11-08,Bulawayo Plumbing Works,Timber order,USD,2347.18,2026-11-22
+INV-2026-1048,2026-11-12,Chitungwiza Grocers,Catering supplies,USD,2104.02,2026-11-26
+INV-2026-1050,2026-11-17,Mufaro Car Wash,Stationery order,USD,323.26,2026-12-01
+INV-2026-1053,2026-11-07,Mutare Timber Products,Spare parts,USD,285.85,2026-11-21
+INV-2026-1056,2026-11-13,Thandiwe Day Care,Hardware order,USD,123.04,2026-11-27
+INV-2026-1058,2026-11-07,Kariba Fish Traders,Spare parts,USD,2179.35,2026-11-21
+INV-2026-1061,2026-11-05,Farai Printing,Cleaning supplies,ZiG,39991.34,2026-11-19
+INV-2026-1064,2026-11-21,Gokwe Cotton Growers,Catering supplies,USD,533.56,2026-12-05
+INV-2026-1066,2026-11-04,Nyanga Tea Rooms,Fresh produce,USD,1153.22,2026-11-18
+INV-2026-1068,2026-11-22,Beitbridge Freight Agents,Cleaning supplies,ZiG,15030.09,2026-12-06
+INV-2026-1069,2026-11-15,Simba Security Services,Animal feed,USD,667.93,2026-11-29
+INV-2026-1070,2026-11-18,Kadoma Welding & Fabrication,Stationery order,USD,112.86,2026-12-02
+INV-2026-1072,2026-11-11,Tinashe Mobile Repairs,Uniform order,ZiG,34661.64,2026-11-25
+INV-2026-1075,2026-11-22,Chinhoyi Butchery,Building materials,USD,1291.32,2026-12-06
+INV-2026-1076,2026-11-11,Vimbai Event Hire,Event equipment hire,USD,2149.14,2026-11-25
+INV-2026-1079,2026-11-07,Victoria Falls Lodges,Catering supplies,USD,600.74,2026-11-21
+INV-2026-1082,2026-11-14,Ruwa Building Supplies,Building materials,USD,280.43,2026-11-28
+INV-2026-1084,2026-11-22,Zororo Funeral Services,Stationery order,USD,1067.42,2026-12-06
+INV-2026-1086,2026-11-09,Makomo Driving School,Event equipment hire,USD,299.55,2026-11-23
+INV-2026-1089,2026-11-11,Rutendo Fashions,Printing job,USD,54.28,2026-11-25
+INV-2026-1090,2026-11-14,Batsirai School Uniforms,Printing job,USD,1478.73,2026-11-28
+INV-2026-1091,2026-11-18,Simba Security Services,Cleaning supplies,USD,1163.87,2026-12-02
+INV-2026-1092,2026-11-22,Gweru Agro Supplies,Printing job,USD,2217.38,2026-12-06
+INV-2026-1093,2026-11-06,Nyanga Tea Rooms,Plumbing fittings,USD,1827.85,2026-11-20
+INV-2026-1094,2026-11-15,Chinhoyi Butchery,Timber order,USD,177.55,2026-11-29
+INV-2026-1096,2026-11-22,Sunrise Poultry Co-op,Plumbing fittings,USD,337.41,2026-12-06
+INV-2026-1099,2026-11-16,Vimbai Event Hire,Timber order,ZiG,40423.86,2026-11-30
+INV-2026-1100,2026-11-21,Masvingo Building Centre,Building materials,USD,2428.21,2026-12-05
+INV-2026-1103,2026-11-08,Gweru Agro Supplies,Fresh produce,USD,196.01,2026-11-22
+INV-2026-1105,2026-11-09,Vimbai Event Hire,Event equipment hire,USD,54.56,2026-11-23
+INV-2026-1108,2026-11-04,Gokwe Cotton Growers,Electrical fittings,USD,1607.45,2026-11-18
+INV-2026-1110,2026-11-08,Batsirai School Uniforms,Catering supplies,USD,1279.62,2026-11-22
+INV-2026-1111,2026-11-16,Tinashe Mobile Repairs,Printing job,USD,471.49,2026-11-30
+INV-2026-1112,2026-11-12,Ruwa Building Supplies,Electrical fittings,USD,220.00,2026-11-26
+INV-2026-1113,2026-11-14,Zvishavane Auto Spares,Printing job,USD,812.95,2026-11-28
+INV-2026-1114,2026-11-07,Rufaro Pharmacy,Fresh produce,USD,261.58,2026-11-21
+INV-2026-1117,2026-11-21,Tendai Electrical Services,Stationery order,USD,42.63,2026-12-05
+INV-2026-1119,2026-11-03,Beitbridge Freight Agents,Uniform order,USD,297.89,2026-11-17
+INV-2026-1120,2026-11-14,Ndlovu General Dealer,Hardware order,USD,58.52,2026-11-28
+INV-2026-1122,2026-11-21,Thandiwe Day Care,Timber order,USD,200.54,2026-12-05
+INV-2026-1123,2026-11-13,Nyasha Beauty Salon,Plumbing fittings,ZiG,31590.23,2026-11-27
+INV-2026-1124,2026-11-04,Kwekwe Motor Repairs,Stationery order,USD,116.78,2026-11-18
+INV-2026-1125,2026-11-04,Kwekwe Motor Repairs,Stationery order,USD,116.78,2026-11-18
+INV-2026-1126,2026-11-20,Beitbridge Freight Agents,Hardware order,USD,374.78,2026-12-04
+INV-2026-1128,2026-11-05,Zororo Funeral Services,Groceries stock,USD,259.51,2026-11-19
+INV-2026-1130,2026-11-15,Shingai Stationers,Uniform order,USD,926.92,2026-11-29
+INV-2026-1133,2026-11-10,Chiedza Catering,Hardware order,USD,1247.08,2026-11-24
+INV-2026-1135,2026-11-07,Chinhoyi Butchery,Timber order,USD,1540.15,2026-11-21
+INV-2026-1137,2026-11-02,Kadoma Welding & Fabrication,Plumbing fittings,USD,1030.63,2026-11-16
+INV-2026-1140,2026-11-17,Ndlovu General Dealer,Printing job,USD,1269.45,2026-12-01
+INV-2026-1143,2026-11-12,Makomo Driving School,Building materials,USD,156.52,2026-11-26
+INV-2026-1146,2026-11-19,Batsirai School Uniforms,Groceries stock,USD,348.85,2026-12-03
+INV-2026-1148,2026-11-17,Rufaro Pharmacy,Groceries stock,ZiG,1979.69,2026-12-01
+INV-2026-1151,2026-11-12,Nyanga Tea Rooms,Catering supplies,USD,1715.13,2026-11-26
+INV-2026-1154,2026-11-05,Bulawayo Plumbing Works,Event equipment hire,USD,180.20,2026-11-19
+INV-2026-1156,2026-11-05,Vimbai Event Hire,Spare parts,ZiG,31047.42,2026-11-19
+INV-2026-1157,2026-11-14,Mbare Bakery,Stationery order,ZiG,29029.09,2026-11-28
+INV-2026-1160,2026-11-08,Chinhoyi Butchery,Electrical fittings,USD,156.28,2026-11-22
+INV-2026-1161,2026-11-14,Mufaro Car Wash,Animal feed,USD,2013.46,2026-11-28
+INV-2026-1163,2026-11-09,Tinashe Mobile Repairs,Cleaning supplies,ZiG,27666.14,2026-11-23
+INV-2026-1166,2026-11-10,Chitungwiza Grocers,Building materials,USD,141.73,2026-11-24
+INV-2026-1168,2026-11-21,Bulawayo Plumbing Works,Animal feed,USD,198.16,2026-12-05
+INV-2026-1169,2026-11-12,Chitungwiza Grocers,Building materials,USD,927.29,2026-11-26
+INV-2026-1172,2026-11-18,Marondera Feeds,Spare parts,USD,1094.80,2026-12-02
+INV-2026-1173,2026-11-08,Tafara Hardware,Fresh produce,ZiG,32067.86,2026-11-22
+INV-2026-1176,2026-11-03,Zvishavane Auto Spares,Building materials,USD,550.84,2026-11-17
+INV-2026-1179,2026-11-22,Mufaro Car Wash,Stationery order,USD,2354.66,2026-12-06
+INV-2026-1180,2026-11-15,Tafara Hardware,Printing job,USD,319.16,2026-11-29
+INV-2026-1181,2026-11-07,Makomo Driving School,Groceries stock,USD,805.98,2026-11-21
+INV-2026-1182,2026-11-07,Vimbai Event Hire,Event equipment hire,USD,59.81,2026-11-21
+INV-2026-1183,2026-11-06,Tendai Electrical Services,Electrical fittings,USD,202.64,2026-11-20
+INV-2026-1186,2026-11-02,Beitbridge Freight Agents,Catering supplies,USD,81.94,2026-11-16
+INV-2026-1188,2026-11-10,Rutendo Fashions,Fresh produce,ZiG,42412.32,2026-11-24
+INV-2026-1191,2026-11-01,Tendai Electrical Services,Building materials,ZiG,14593.40,2026-11-15
+INV-2026-1194,2026-11-20,Bulawayo Plumbing Works,Plumbing fittings,ZiG,16490.87,2026-12-04
+INV-2026-1195,2026-11-18,Mufaro Car Wash,Cleaning supplies,USD,1502.06,2026-12-02
+INV-2026-1197,2026-11-04,Beitbridge Freight Agents,Stationery order,USD,267.04,2026-11-18
+INV-2026-1200,2026-11-01,Nyanga Tea Rooms,Cleaning supplies,ZiG,33456.24,2026-11-15
+INV-2026-1203,2026-11-20,Tendai Electrical Services,Event equipment hire,USD,1304.68,2026-12-04
+INV-2026-1205,2026-11-07,Mutare Timber Products,Stationery order,USD,1602.99,2026-11-21
+INV-2026-1206,2026-11-08,Nyanga Tea Rooms,Uniform order,USD,1048.42,2026-11-22
+INV-2026-1208,2026-11-15,Ndlovu General Dealer,Timber order,USD,1997.73,2026-11-29
+INV-2026-1211,2026-11-02,Zvishavane Auto Spares,Catering supplies,USD,2391.65,2026-11-16
+INV-2026-1214,2026-11-09,Rufaro Pharmacy,Printing job,USD,129.42,2026-11-23
+INV-2026-1215,2026-11-03,Vimbai Event Hire,Timber order,ZiG,1306.44,2026-11-17
+INV-2026-1218,2026-11-04,Mutasa Builders (Pvt) Ltd,Uniform order,USD,44.08,2026-11-18
+INV-2026-1219,2026-11-02,Ndlovu General Dealer,Event equipment hire,USD,2429.39,2026-11-16
+INV-2026-1220,2026-11-03,Chitungwiza Grocers,Cleaning supplies,ZiG,1862.84,2026-11-17
+INV-2026-1221,2026-11-01,Chiedza Catering,Fresh produce,USD,171.27,2026-11-15
+INV-2026-1224,2026-11-08,Masvingo Building Centre,Printing job,USD,190.15,2026-11-22
+INV-2026-1227,2026-11-23,Masvingo Building Centre,Timber order,USD,101.42,2026-12-07
+INV-2026-1230,2026-11-14,Mbare Bakery,Groceries stock,ZiG,25377.40,2026-11-28
+INV-2026-1232,2026-11-09,Bulawayo Plumbing Works,Event equipment hire,USD,142.78,2026-11-23
+INV-2026-1233,2026-11-11,Tinashe Mobile Repairs,Hardware order,USD,98.48,2026-11-25
+INV-2026-1234,2026-11-14,Kwekwe Motor Repairs,Plumbing fittings,USD,81.80,2026-11-28
+INV-2026-1235,2026-11-21,Lupane Craft Centre,Hardware order,ZiG,33769.78,2026-12-05
+INV-2026-1238,2026-11-23,Zororo Funeral Services,Cleaning supplies,USD,168.29,2026-12-07
+INV-2026-1240,2026-11-14,Ruwa Building Supplies,Fresh produce,USD,97.97,2026-11-28
+INV-2026-1242,2026-11-21,Ruwa Building Supplies,Cleaning supplies,ZiG,4765.29,2026-12-05
+INV-2026-1245,2026-11-13,Chiedza Catering,Stationery order,USD,865.06,2026-11-27
+INV-2026-1248,2026-11-23,Tafara Hardware,Groceries stock,USD,806.73,2026-12-07
+INV-2026-1249,2026-11-21,Beitbridge Freight Agents,Event equipment hire,ZiG,34452.63,2026-12-05
+INV-2026-1251,2026-11-02,Vimbai Event Hire,Printing job,USD,233.57,2026-11-16
+INV-2026-1254,2026-11-01,Tendai Electrical Services,Animal feed,ZiG,7548.20,2026-11-15
+INV-2026-1257,2026-11-05,Shingai Stationers,Stationery order,USD,118.99,2026-11-19
+INV-2026-1258,2026-11-12,Kudzai Fresh Produce,Hardware order,USD,299.54,2026-11-26
+INV-2026-1260,2026-11-16,Chinhoyi Butchery,Fresh produce,USD,425.06,2026-11-30
+INV-2026-1263,2026-11-05,Marondera Feeds,Plumbing fittings,USD,308.62,2026-11-19
+INV-2026-1266,2026-11-21,Rufaro Pharmacy,Spare parts,USD,1937.11,2026-12-05
+INV-2026-1269,2026-11-08,Hwange Mining Supplies,Stationery order,USD,44.29,2026-11-22
+INV-2026-1271,2026-11-14,Tafara Hardware,Spare parts,USD,372.44,2026-11-28
+INV-2026-1272,2026-11-05,Chinhoyi Butchery,Animal feed,USD,1216.27,2026-11-19
+INV-2026-1275,2026-11-17,Simba Security Services,Electrical fittings,ZiG,40105.31,2026-12-01
+INV-2026-1278,2026-11-11,Kariba Fish Traders,Timber order,ZiG,41086.66,2026-11-25
+INV-2026-1281,2026-11-01,Kariba Fish Traders,Printing job,ZiG,34215.87,2026-11-15
+INV-2026-1284,2026-11-14,Sunrise Poultry Co-op,Stationery order,USD,1697.30,2026-11-28
+INV-2026-1286,2026-11-09,Gweru Agro Supplies,Printing job,ZiG,38233.02,2026-11-23
+INV-2026-1287,2026-11-14,Chiedza Catering,Groceries stock,USD,363.58,2026-11-28
+INV-2026-1289,2026-11-21,Lupane Craft Centre,Plumbing fittings,USD,391.82,2026-12-05
+INV-2026-1290,2026-11-06,Chiedza Catering,Hardware order,ZiG,42559.33,2026-11-20
+INV-2026-1291,2026-11-19,Zvishavane Auto Spares,Fresh produce,USD,373.37,2026-12-03
+INV-2026-1294,2026-11-20,Nyasha Beauty Salon,Hardware order,USD,517.65,2026-12-04
+INV-2026-1296,2026-11-23,Mbare Bakery,Timber order,USD,136.27,2026-12-07
+INV-2026-1298,2026-11-20,Marondera Feeds,Animal feed,USD,468.66,2026-12-04
+INV-2026-1301,2026-11-17,Shingai Stationers,Groceries stock,USD,364.38,2026-12-01
+INV-2026-1304,2026-11-23,Mutasa Builders (Pvt) Ltd,Electrical fittings,USD,361.07,2026-12-07
+INV-2026-1305,2026-11-19,Tafara Hardware,Stationery order,USD,1108.47,2026-12-03
+INV-2026-1307,2026-11-22,Simba Security Services,Hardware order,ZiG,28666.04,2026-12-06
+INV-2026-1308,2026-11-21,Makomo Driving School,Stationery order,USD,231.28,2026-12-05
+INV-2026-1309,2026-11-21,Hwange Mining Supplies,Event equipment hire,USD,1333.80,2026-12-05
+INV-2026-1311,2026-11-10,Shingai Stationers,Electrical fittings,USD,424.28,2026-11-24
+INV-2026-1313,2026-11-23,Tinashe Mobile Repairs,Animal feed,ZiG,1886.20,2026-12-07
+INV-2026-1316,2026-11-23,Kariba Fish Traders,Plumbing fittings,USD,180.40,2026-12-07
+INV-2026-1317,2026-11-09,Makomo Driving School,Stationery order,ZiG,1855.71,2026-11-23
+INV-2026-1318,2026-11-18,Victoria Falls Lodges,Event equipment hire,ZiG,33506.30,2026-12-02
+INV-2026-1319,2026-11-17,Shingai Stationers,Building materials,USD,2137.11,2026-12-01
+INV-2026-1322,2026-11-12,Ruwa Building Supplies,Cleaning supplies,USD,298.80,2026-11-26
+INV-2026-1323,2026-11-23,Simba Security Services,Event equipment hire,USD,170.45,2026-12-07
+INV-2026-1325,2026-11-05,Vimbai Event Hire,Plumbing fittings,USD,149.56,2026-11-19
+INV-2026-1328,2026-11-16,Tinashe Mobile Repairs,Printing job,USD,1632.62,2026-11-30
+INV-2026-1329,2026-11-18,Zvishavane Auto Spares,Animal feed,USD,1536.12,2026-12-02
+INV-2026-1330,2026-11-03,Farai Printing,Plumbing fittings,USD,1154.82,2026-11-17
+INV-2026-1331,2026-11-04,Simba Security Services,Catering supplies,USD,1919.41,2026-11-18
+INV-2026-1332,2026-11-12,Kwekwe Motor Repairs,Uniform order,USD,1356.28,2026-11-26

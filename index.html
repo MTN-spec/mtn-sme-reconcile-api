@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SME Reconciliation Sprint | ZiG/USD Multi-Rail Engine</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-2: #161f32;
+      --border: #243047;
+      --text: #e5ecf6;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --info: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #131c31 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    button, .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .fx-banner {
+      margin-top: 16px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), rgba(99, 102, 241, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .fx-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+    }
+    .fx-metrics span strong {
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+    .fx-lookup {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .fx-lookup input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .kpi-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi .val {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .kpi .sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .search-panel {
+      margin-top: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-row input {
+      flex: 1;
+      min-width: 260px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .search-row input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .trace-box {
+      margin-top: 12px;
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .trace-box.active { display: block; }
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 12px;
+    }
+    .trace-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .trace-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+      letter-spacing: 0.03em;
+    }
+    .b-PAID { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .b-UNPAID, .b-REVERSAL { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .b-UNDERPAID, .b-OVERPAID, .b-DUPLICATE { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .b-FEE, .b-NO_INVOICE { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+    .b-OUTGOING_EXPENSE { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .tabs {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+    .table-wrap {
+      margin-top: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 520px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #0f1626;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .upload-drawer {
+      margin-top: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: none;
+    }
+    .upload-drawer.open { display: block; }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .upload-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .upload-field input { width: 100%; font-size: 12px; color: var(--text); }
+    .ai-panel {
+      margin-top: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .ai-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .ai-controls input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .ai-output {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .ai-output.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <h1>SME Reconciliation Sprint Engine</h1>
+        <p>Multi-rail Bank + Mobile Money reconciliation with daily ZiG/USD FX conversion and CAIMEx audit judgement</p>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="loadStage1()">Load Stage 1 Dataset</button>
+        <button onclick="toggleUpload()">Upload Custom Sheets</button>
+        <button onclick="exportProblemsCSV()">Export Problem List CSV</button>
+      </div>
+    </div>
+
+    <div id="uploadDrawer" class="upload-drawer">
+      <div class="upload-grid">
+        <div class="upload-field">
+          <label>Invoices (CSV / XLSX)</label>
+          <input type="file" id="fInvoices" accept=".csv,.xlsx,.xls" />
+        </div>
+        <div class="upload-field">
+          <label>Bank Statement (CSV / XLSX)</label>
+          <input type="file" id="fBank" accept=".csv,.xlsx,.xls" />
+        </div>
+        <div class="upload-field">
+          <label>Mobile Money Statement (CSV / XLSX)</label>
+          <input type="file" id="fMomo" accept=".csv,.xlsx,.xls" />
+        </div>
+        <div class="upload-field">
+          <label>Daily ZiG/USD Rates (CSV / XLSX)</label>
+          <input type="file" id="fRates" accept=".csv,.xlsx,.xls" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="runCustomUpload()">Run Reconciliation on Uploaded Files</button>
+    </div>
+
+    <div class="fx-banner">
+      <div class="fx-metrics">
+        <span>Daily ZiG/USD Rates Loaded: <strong id="fxCount">-</strong></span>
+        <span>Range: <strong id="fxRange">-</strong></span>
+        <span>Latest (<span id="fxLatestDate">-</span>): <strong id="fxLatest">-</strong> ZiG / 1 USD</span>
+      </div>
+      <div class="fx-lookup">
+        <span>Check Rate for Date:</span>
+        <input type="date" id="fxDateInput" onchange="lookupFxDate()" />
+        <strong id="fxDateResult" class="mono" style="color: var(--accent);">-</strong>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="search-panel">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search any invoice ID (e.g. INV-2026-1022), payment ID (e.g. B-0084, M-0075), customer (e.g. Simba, Sibanda), or ref..."
+          oninput="renderTraceAndTable()"
+        />
+        <button onclick="document.getElementById('searchInput').value=''; renderTraceAndTable();">Clear</button>
+      </div>
+      <div id="traceBox" class="trace-box">
+        <div class="trace-grid" id="traceGrid"></div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabBar"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="ai-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong style="font-size:14px;">CAIMEx Forensic Judgement (caimex/auto)</strong>
+          <div class="muted" style="font-size:12px;">Ask a judge question or run an automated audit review on exceptions, FX variances, and duplicates.</div>
+        </div>
+      </div>
+      <div class="ai-controls">
+        <input type="text" id="aiQuestion" style="flex:1; min-width:260px;" placeholder="Ask e.g. Why is INV-2026-1022 overpaid or which payments are duplicates?" />
+        <input type="password" id="aiKey" style="width:230px;" placeholder="CAIMEx API Key (optional if env set)" />
+        <button class="btn-primary" onclick="runCaimexJudge()">Ask CAIMEx Judge</button>
+      </div>
+      <div id="aiOutput" class="ai-output"></div>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let ACTIVE_TAB = "ALL_PROBLEMS";
+
+    const TABS = [
+      { id: "ALL_PROBLEMS", label: "All Problems" },
+      { id: "UNPAID", label: "Unpaid" },
+      { id: "UNDERPAID", label: "Underpaid" },
+      { id: "OVERPAID", label: "Overpaid" },
+      { id: "DUPLICATE", label: "Duplicates" },
+      { id: "REVERSAL", label: "Reversals" },
+      { id: "FEE", label: "Fees" },
+      { id: "NO_INVOICE", label: "No Invoice" },
+      { id: "INVOICES", label: "All Invoices" },
+      { id: "PAYMENTS", label: "All Payments" },
+      { id: "RATES", label: "Daily ZiG/USD Rates" },
+    ];
+
+    function fmtUSD(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtNum(v, dec = 2) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      return Number(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toggleUpload() {
+      document.getElementById("uploadDrawer").classList.toggle("open");
+    }
+
+    async function loadStage1() {
+      const res = await fetch("/api/reconcile/stage1-auto");
+      if (!res.ok) {
+        alert("Failed to load Stage 1 dataset: " + (await res.text()));
+        return;
+      }
+      DATA = await res.json();
+      renderAll();
+    }
+
+    function readFileB64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve({ filename: file.name, content_b64: r.result });
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function runCustomUpload() {
+      const f1 = document.getElementById("fInvoices").files[0];
+      const f2 = document.getElementById("fBank").files[0];
+      const f3 = document.getElementById("fMomo").files[0];
+      const f4 = document.getElementById("fRates").files[0];
+      if (!f1 || !f2 || !f3 || !f4) {
+        alert("Please select all 4 files (Invoices, Bank, Mobile Money, ZiG/USD Rates).");
+        return;
+      }
+      const payload = {
+        invoices: await readFileB64(f1),
+        bank: await readFileB64(f2),
+        momo: await readFileB64(f3),
+        rates: await readFileB64(f4),
+      };
+      const res = await fetch("/api/reconcile/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        alert("Reconciliation failed: " + (await res.text()));
+        return;
+      }
+      DATA = await res.json();
+      renderAll();
+    }
+
+    function lookupFxDate() {
+      if (!DATA || !DATA.rates) return;
+      const d = document.getElementById("fxDateInput").value;
+      if (!d) return;
+      const exact = DATA.rates.find((r) => r.date === d);
+      if (exact) {
+        document.getElementById("fxDateResult").textContent = `${exact.zig_per_usd.toFixed(4)} ZiG/USD (exact)`;
+        return;
+      }
+      const prior = DATA.rates.filter((r) => r.date <= d);
+      if (prior.length) {
+        const last = prior[prior.length - 1];
+        document.getElementById("fxDateResult").textContent = `${last.zig_per_usd.toFixed(4)} ZiG/USD (from ${last.date})`;
+      } else if (DATA.rates.length) {
+        document.getElementById("fxDateResult").textContent = `${DATA.rates[0].zig_per_usd.toFixed(4)} ZiG/USD (earliest)`;
+      }
+    }
+
+    function renderAll() {
+      if (!DATA) return;
+      const s = DATA.summary;
+      document.getElementById("fxCount").textContent = s.rate_count;
+      document.getElementById("fxRange").textContent = `${s.rate_min.toFixed(4)} - ${s.rate_max.toFixed(4)}`;
+      document.getElementById("fxLatestDate").textContent = s.rate_latest_date || "-";
+      document.getElementById("fxLatest").textContent = s.rate_latest.toFixed(4);
+      if (DATA.rates.length && !document.getElementById("fxDateInput").value) {
+        document.getElementById("fxDateInput").value = DATA.rates[0].date;
+        lookupFxDate();
+      }
+
+      const kpis = [
+        { label: "Total Invoices", val: s.total_invoices, sub: `${fmtUSD(s.total_expected_usd)} expected` },
+        { label: "Paid Invoices", val: s.paid_invoices, sub: `${s.split_paid_invoices} split-paid`, color: "var(--ok)" },
+        { label: "Matched Value", val: fmtUSD(s.total_matched_usd), sub: `${((s.total_matched_usd / (s.total_expected_usd || 1)) * 100).toFixed(1)}% of invoiced` },
+        { label: "Unpaid / Underpaid", val: `${s.unpaid_invoices} / ${s.underpaid_invoices}`, sub: `${s.overpaid_invoices} overpaid`, color: "var(--warn)" },
+        { label: "Duplicates / Reversals", val: `${s.duplicate_count} / ${s.reversal_count}`, sub: `${s.no_invoice_count} no-invoice receipts`, color: "var(--danger)" },
+        { label: "Fees Tracked", val: s.fee_count, sub: `${fmtUSD(s.fee_total_usd)} total fees`, color: "var(--info)" },
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis
+        .map(
+          (k) => `
+        <div class="kpi">
+          <div class="label">${esc(k.label)}</div>
+          <div class="val" style="${k.color ? "color:" + k.color : ""}">${esc(k.val)}</div>
+          <div class="sub">${esc(k.sub)}</div>
+        </div>`
+        )
+        .join("");
+
+      renderTabs();
+      renderTraceAndTable();
+    }
+
+    function countForTab(id) {
+      if (!DATA) return 0;
+      if (id === "ALL_PROBLEMS") return DATA.problems.length;
+      if (id === "INVOICES") return DATA.invoices.length;
+      if (id === "PAYMENTS") return DATA.payments.length;
+      if (id === "RATES") return DATA.rates.length;
+      return DATA.problems.filter((p) => p.category === id).length;
+    }
+
+    function renderTabs() {
+      document.getElementById("tabBar").innerHTML = TABS.map(
+        (t) =>
+          `<div class="tab ${ACTIVE_TAB === t.id ? "active" : ""}" onclick="ACTIVE_TAB='${t.id}'; renderTabs(); renderTraceAndTable();">${esc(
+            t.label
+          )} (${countForTab(t.id)})</div>`
+      ).join("");
+    }
+
+    function renderTraceAndTable() {
+      if (!DATA) return;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      // Match Trace Box when user types a query
+      const traceBox = document.getElementById("traceBox");
+      const traceGrid = document.getElementById("traceGrid");
+      if (q.length >= 2) {
+        const invHits = DATA.invoices
+          .filter(
+            (i) =>
+              i.invoice_id.toLowerCase().includes(q) ||
+              i.customer_name.toLowerCase().includes(q) ||
+              i.matched_payments.join(" ").toLowerCase().includes(q)
+          )
+          .slice(0, 4);
+        const payHits = DATA.payments
+          .filter(
+            (p) =>
+              p.payment_id.toLowerCase().includes(q) ||
+              p.counterparty.toLowerCase().includes(q) ||
+              p.reference.toLowerCase().includes(q) ||
+              (p.matched_invoice_id || "").toLowerCase().includes(q)
+          )
+          .slice(0, 4);
+
+        const cards = [];
+        invHits.forEach((i) => {
+          cards.push(`
+            <div class="trace-card">
+              <h4><span>${esc(i.invoice_id)} — ${esc(i.customer_name)}</span><span class="badge b-${esc(i.status)}">${esc(i.status)}</span></h4>
+              <div class="muted">Date: ${esc(i.invoice_date)} | Original: ${fmtNum(i.original_amount)} ${esc(i.currency)} @ ${i.fx_rate.toFixed(4)} ZiG/USD = <strong>${fmtUSD(i.expected_usd)}</strong></div>
+              <div style="margin-top:4px;">Paid: <strong>${fmtUSD(i.paid_usd)}</strong> | Balance: <strong>${fmtUSD(i.balance_usd)}</strong> | Payments: <span class="mono">${esc(i.matched_payments.join(", ") || "None")}</span></div>
+              <div style="margin-top:6px; font-size:12px; color:#cbd5e1;">${esc(i.match_why.join(" | ") || "No payments matched to this invoice.")}</div>
+            </div>
+          `);
+        });
+        payHits.forEach((p) => {
+          cards.push(`
+            <div class="trace-card">
+              <h4><span>${esc(p.payment_id)} (${esc(p.source)}) — ${esc(p.counterparty || p.description)}</span><span class="badge b-${esc(p.match_method === "NO_INVOICE" ? "NO_INVOICE" : p.kind === "RECEIPT" ? "PAID" : p.kind)}">${esc(p.match_method)}</span></h4>
+              <div class="muted">Date: ${esc(p.date)} | Ref: ${esc(p.reference || "NONE")} | Amount: ${fmtNum(p.original_amount)} ${esc(p.currency)} @ ${p.fx_rate.toFixed(4)} = <strong>${fmtUSD(p.amount_usd)}</strong></div>
+              <div style="margin-top:4px;">Matched Invoice: <strong class="mono">${esc(p.matched_invoice_id || "None")}</strong></div>
+              <div style="margin-top:6px; font-size:12px; color:#cbd5e1;">${esc(p.match_why || p.description)}</div>
+            </div>
+          `);
+        });
+
+        if (cards.length) {
+          traceGrid.innerHTML = cards.join("");
+          traceBox.classList.add("active");
+        } else {
+          traceGrid.innerHTML = `<div class="muted">No invoice or payment trace matched "${esc(q)}".</div>`;
+          traceBox.classList.add("active");
+        }
+      } else {
+        traceBox.classList.remove("active");
+      }
+
+      // Main Table
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementById("tableBody");
+      const matchesQ = (obj) => !q || JSON.stringify(obj).toLowerCase().includes(q);
+
+      if (ACTIVE_TAB === "INVOICES") {
+        thead.innerHTML = `<tr><th>Invoice ID</th><th>Date</th><th>Customer</th><th>Orig Amount</th><th>FX Rate (ZiG/USD)</th><th>Expected USD</th><th>Paid USD</th><th>Status</th><th>Matched Payments & Why</th></tr>`;
+        const rows = DATA.invoices.filter(matchesQ);
+        tbody.innerHTML = rows
+          .map(
+            (i) => `<tr>
+              <td class="mono">${esc(i.invoice_id)}</td>
+              <td class="mono">${esc(i.invoice_date)}</td>
+              <td>${esc(i.customer_name)}</td>
+              <td class="mono">${fmtNum(i.original_amount)} ${esc(i.currency)}</td>
+              <td class="mono">${i.fx_rate.toFixed(4)}</td>
+              <td class="mono">${fmtUSD(i.expected_usd)}</td>
+              <td class="mono">${fmtUSD(i.paid_usd)}</td>
+              <td><span class="badge b-${esc(i.status)}">${esc(i.status)}</span></td>
+              <td style="font-size:12px;">${esc(i.matched_payments.join(", ") || "-")}<div class="muted">${esc(i.match_why.join(" | "))}</div></td>
+            </tr>`
+          )
+          .join("");
+      } else if (ACTIVE_TAB === "PAYMENTS") {
+        thead.innerHTML = `<tr><th>Payment ID</th><th>Source</th><th>Date</th><th>Counterparty</th><th>Ref</th><th>Orig Amount</th><th>FX Rate</th><th>USD Value</th><th>Kind / Method</th><th>Matched Invoice & Why</th></tr>`;
+        const rows = DATA.payments.filter(matchesQ);
+        tbody.innerHTML = rows
+          .map(
+            (p) => `<tr>
+              <td class="mono">${esc(p.payment_id)}</td>
+              <td class="mono">${esc(p.source)}</td>
+              <td class="mono">${esc(p.date)}</td>
+              <td>${esc(p.counterparty || p.description)}</td>
+              <td class="mono">${esc(p.reference || "-")}</td>
+              <td class="mono">${fmtNum(p.original_amount)} ${esc(p.currency)}</td>
+              <td class="mono">${p.fx_rate.toFixed(4)}</td>
+              <td class="mono">${fmtUSD(p.amount_usd)}</td>
+              <td><span class="badge b-${esc(p.kind === "RECEIPT" ? (p.is_duplicate ? "DUPLICATE" : p.is_reversed ? "REVERSAL" : p.match_method === "NO_INVOICE" ? "NO_INVOICE" : "PAID") : p.kind)}">${esc(p.kind)} / ${esc(p.match_method)}</span></td>
+              <td style="font-size:12px;"><strong class="mono">${esc(p.matched_invoice_id || "-")}</strong><div class="muted">${esc(p.match_why)}</div></td>
+            </tr>`
+          )
+          .join("");
+      } else if (ACTIVE_TAB === "RATES") {
+        thead.innerHTML = `<tr><th>Date</th><th>ZiG per 1 USD</th><th>1,000 ZiG in USD</th></tr>`;
+        const rows = DATA.rates.filter(matchesQ);
+        tbody.innerHTML = rows
+          .map(
+            (r) => `<tr>
+              <td class="mono">${esc(r.date)}</td>
+              <td class="mono">${r.zig_per_usd.toFixed(4)}</td>
+              <td class="mono">${fmtUSD(1000 / r.zig_per_usd)}</td>
+            </tr>`
+          )
+          .join("");
+      } else {
+        thead.innerHTML = `<tr><th>Category</th><th>Record ID</th><th>Date</th><th>Party</th><th>Orig Amount</th><th>FX Rate</th><th>USD Impact</th><th>Linked IDs</th><th>Reason</th></tr>`;
+        const rows = DATA.problems.filter((p) => (ACTIVE_TAB === "ALL_PROBLEMS" || p.category === ACTIVE_TAB) && matchesQ(p));
+        tbody.innerHTML = rows
+          .map(
+            (p) => `<tr>
+              <td><span class="badge b-${esc(p.category)}">${esc(p.category)}</span></td>
+              <td class="mono">${esc(p.record_id)}</td>
+              <td class="mono">${esc(p.date)}</td>
+              <td>${esc(p.party)}</td>
+              <td class="mono">${fmtNum(p.original_amount)} ${esc(p.currency)}</td>
+              <td class="mono">${Number(p.fx_rate).toFixed(4)}</td>
+              <td class="mono">${fmtUSD(p.amount_usd)}</td>
+              <td class="mono">${esc(p.linked_ids)}</td>
+              <td style="font-size:12px;">${esc(p.reason)}</td>
+            </tr>`
+          )
+          .join("");
+      }
+    }
+
+    function exportProblemsCSV() {
+      if (!DATA || !DATA.problems.length) return;
+      const headers = ["category", "record_id", "date", "party", "currency", "original_amount", "fx_rate", "amount_usd", "linked_ids", "reason"];
+      const lines = [headers.join(",")];
+      DATA.problems.forEach((p) => {
+        lines.push(headers.map((h) => `"${String(p[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "stage1_reconciliation_problems.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function runCaimexJudge() {
+      if (!DATA) return;
+      const out = document.getElementById("aiOutput");
+      out.classList.add("active");
+      out.textContent = "Querying CAIMEx (caimex/auto)...";
+
+      const q = document.getElementById("aiQuestion").value.trim();
+      const key = document.getElementById("aiKey").value.trim();
+      const ql = q.toLowerCase();
+      const filteredInv = ql ? DATA.invoices.filter((i) => JSON.stringify(i).toLowerCase().includes(ql)) : DATA.invoices;
+      const filteredPay = ql ? DATA.payments.filter((p) => JSON.stringify(p).toLowerCase().includes(ql)) : DATA.payments;
+
+      try {
+        const res = await fetch("/api/reconcile/caimex-judge", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: q || null,
+            summary: DATA.summary,
+            problems: DATA.problems,
+            sample_invoices: filteredInv.slice(0, 15),
+            sample_payments: filteredPay.slice(0, 15),
+            api_key: key || null,
+          }),
+        });
+        if (!res.ok) {
+          out.textContent = "CAIMEx Error: " + (await res.text());
+          return;
+        }
+        const json = await res.json();
+        out.textContent = `[Model: ${json.model}]\n\n${json.analysis}`;
+      } catch (err) {
+        out.textContent = "Request failed: " + err.message;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadStage1);
+  </script>
+</body>
+</html>
