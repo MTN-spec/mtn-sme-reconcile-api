@@ -502,6 +502,31 @@
             overflow-y: auto;
             color: var(--text);
         }
+
+        /* Print-only standard A4 white-paper report */
+        #printReportSheet { display: none; }
+
+        @media print {
+            @page { size: A4 landscape; margin: 12mm; }
+            body { background: #fff !important; color: #0f172a !important; font-family: Arial, sans-serif; }
+            .shell, .ai-fab, .ai-drawer, .ai-modal-backdrop { display: none !important; }
+            #printReportSheet { display: block !important; color: #0f172a; }
+            .pr-head { border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; }
+            .pr-head h2 { margin: 0; font-size: 18px; color: #0f172a; }
+            .pr-meta { font-size: 10px; color: #475569; text-align: right; }
+            .pr-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+            .pr-kpi { border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px 8px; }
+            .pr-kpi .l { font-size: 9px; text-transform: uppercase; color: #475569; font-weight: 700; }
+            .pr-kpi .v { font-size: 14px; font-weight: 700; margin-top: 2px; }
+            .pr-kpi .s { font-size: 9px; color: #64748b; }
+            .pr-sec-title { font-size: 12px; font-weight: 700; margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; color: #0f172a; }
+            .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+            .pr-table thead { display: table-header-group; }
+            .pr-table th, .pr-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; color: #0f172a; }
+            .pr-table th { background: #f1f5f9 !important; font-weight: 700; color: #0f172a; }
+            .pr-table tr { page-break-inside: avoid; }
+            .pr-ai { margin-top: 14px; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 4px; font-size: 10px; line-height: 1.5; white-space: pre-wrap; page-break-inside: avoid; }
+        }
     </style>
 </head>
 
@@ -517,6 +542,7 @@
                 <button class="btn-primary" onclick="loadStage1()">Load Stage 1 Dataset</button>
                 <button onclick="toggleUpload()">Upload Custom Sheets</button>
                 <button onclick="exportProblemsCSV()">Export CSV</button>
+                <button onclick="printPdfReport()">Print PDF Report</button>
                 <button onclick="toggleAiDrawer(true)">AI Audit</button>
                 <button onclick="logoutUser()">Sign Out</button>
             </div>
@@ -622,6 +648,9 @@
             <div id="aiModalBody" class="ai-modal-body"></div>
         </div>
     </div>
+
+    <!-- Standard A4 Print/PDF Report Container -->
+    <div id="printReportSheet"></div>
 
     <script>
         let DATA = null;
@@ -968,6 +997,68 @@
         function copyModalResult() {
             const text = document.getElementById("aiModalBody").textContent;
             if (text && navigator.clipboard) navigator.clipboard.writeText(text);
+        }
+
+        function printPdfReport() {
+            if (!DATA) {
+                alert("Load reconciliation data first before printing.");
+                return;
+            }
+            const s = DATA.summary;
+            const userText = document.getElementById("userBadge").textContent || "Authorized User";
+            const nowStr = new Date().toLocaleString();
+            const aiText = document.getElementById("aiModalBody").textContent.trim();
+
+            const kpiHtml = `
+                <div class="pr-kpis">
+                    <div class="pr-kpi"><div class="l">Total Invoices</div><div class="v">${s.total_invoices}</div><div class="s">${fmtUSD(s.total_expected_usd)} expected</div></div>
+                    <div class="pr-kpi"><div class="l">Paid Invoices</div><div class="v">${s.paid_invoices}</div><div class="s">${s.split_paid_invoices} split-paid</div></div>
+                    <div class="pr-kpi"><div class="l">Matched USD</div><div class="v">${fmtUSD(s.total_matched_usd)}</div><div class="s">${((s.total_matched_usd / (s.total_expected_usd || 1)) * 100).toFixed(1)}% settled</div></div>
+                    <div class="pr-kpi"><div class="l">Unpaid / Underpaid</div><div class="v">${s.unpaid_invoices} / ${s.underpaid_invoices}</div><div class="s">${s.overpaid_invoices} overpaid</div></div>
+                    <div class="pr-kpi"><div class="l">Duplicates / Reversals</div><div class="v">${s.duplicate_count} / ${s.reversal_count}</div><div class="s">${s.no_invoice_count} no-invoice</div></div>
+                    <div class="pr-kpi"><div class="l">Fees & FX Range</div><div class="v">${s.fee_count} (${fmtUSD(s.fee_total_usd)})</div><div class="s">${s.rate_min.toFixed(4)} - ${s.rate_max.toFixed(4)} ZiG/USD</div></div>
+                </div>`;
+
+            const rowsHtml = DATA.problems.map((p) => `
+                <tr>
+                    <td>${esc(p.category)}</td>
+                    <td>${esc(p.record_id)}</td>
+                    <td>${esc(p.date)}</td>
+                    <td>${esc(p.party)}</td>
+                    <td>${fmtNum(p.original_amount)} ${esc(p.currency)}</td>
+                    <td>${Number(p.fx_rate).toFixed(4)}</td>
+                    <td>${fmtUSD(p.amount_usd)}</td>
+                    <td>${esc(p.linked_ids)}</td>
+                    <td>${esc(p.reason)}</td>
+                </tr>`).join("");
+
+            const aiHtml = aiText
+                ? `<div class="pr-sec-title">AI Forensic Audit Notes</div><div class="pr-ai">${esc(aiText)}</div>`
+                : "";
+
+            document.getElementById("printReportSheet").innerHTML = `
+                <div class="pr-head">
+                    <div>
+                        <h2>SME Multi-Rail & ZiG/USD Reconciliation Audit Report</h2>
+                        <div style="font-size:11px; color:#475569; margin-top:2px;">Bank + Mobile Money Settlement & Exception Schedule</div>
+                    </div>
+                    <div class="pr-meta">
+                        Generated: ${esc(nowStr)}<br />
+                        Prepared by: ${esc(userText)}<br />
+                        Daily Rates Loaded: ${s.rate_count} (Latest ${s.rate_latest.toFixed(4)} on ${esc(s.rate_latest_date)})
+                    </div>
+                </div>
+                ${kpiHtml}
+                <div class="pr-sec-title">Exception & Problem Schedule (${DATA.problems.length} Items)</div>
+                <table class="pr-table">
+                    <thead>
+                        <tr><th>Category</th><th>Record ID</th><th>Date</th><th>Party</th><th>Orig Amount</th><th>FX Rate</th><th>USD Impact</th><th>Linked IDs</th><th>Reason</th></tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+                ${aiHtml}`;
+
+            window.print();
         }
 
         async function runCaimexJudge() {
