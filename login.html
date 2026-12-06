@@ -133,21 +133,13 @@
 
     <form onsubmit="handleLogin(event)">
       <label for="username">Username</label>
-      <input id="username" type="text" placeholder="admin or judge" autocomplete="username" required />
+      <input id="username" type="text" placeholder="Enter username" autocomplete="username" required />
 
       <label for="password">Password</label>
       <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
 
       <button type="submit" class="btn-primary">Sign In</button>
     </form>
-
-    <button type="button" onclick="demoJudgeLogin()">1-Click Demo Judge Sign-In</button>
-
-    <div class="creds">
-      Demo Accounts:<br />
-      - Judge: judge / Judge@2026<br />
-      - Admin: admin / Admin@2026
-    </div>
   </div>
 
   <script>
@@ -179,10 +171,6 @@
         document.getElementById("username").value.trim(),
         document.getElementById("password").value
       );
-    }
-
-    function demoJudgeLogin() {
-      submitCredentials("judge", "Judge@2026");
     }
   </script>
 </body>
