@@ -456,6 +456,52 @@
         }
 
         .ai-output.active { display: block; }
+
+        /* Centered Result Modal Popup */
+        .ai-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(4, 7, 15, 0.72);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .ai-modal-backdrop.open { display: flex; }
+
+        .ai-modal {
+            width: min(820px, 94vw);
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(13, 20, 36, 0.96);
+            backdrop-filter: blur(24px) saturate(150%);
+            border: 1px solid rgba(56, 189, 248, 0.36);
+            border-radius: 16px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+        }
+
+        .ai-modal-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .ai-modal-body {
+            padding: 18px 20px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            color: var(--text);
+        }
     </style>
 </head>
 
@@ -557,6 +603,23 @@
                 <button class="btn-primary" onclick="runCaimexJudge()">Run</button>
             </div>
             <div id="aiOutput" class="ai-output"></div>
+        </div>
+    </div>
+
+    <!-- Centered Modal for AI Audit Results -->
+    <div id="aiResultModal" class="ai-modal-backdrop" onclick="if (event.target === this) closeResultModal()">
+        <div class="ai-modal">
+            <div class="ai-modal-head">
+                <div>
+                    <strong id="aiModalTitle" style="font-size:15px;">AI Forensic Audit Analysis</strong>
+                    <div id="aiModalSub" class="muted" style="font-size:12px;"></div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="copyModalResult()" style="padding:6px 12px; font-size:12px;">Copy</button>
+                    <button class="btn-primary" onclick="closeResultModal()" style="padding:6px 12px; font-size:12px;">Close</button>
+                </div>
+            </div>
+            <div id="aiModalBody" class="ai-modal-body"></div>
         </div>
     </div>
 
@@ -898,6 +961,15 @@
             URL.revokeObjectURL(url);
         }
 
+        function closeResultModal() {
+            document.getElementById("aiResultModal").classList.remove("open");
+        }
+
+        function copyModalResult() {
+            const text = document.getElementById("aiModalBody").textContent;
+            if (text && navigator.clipboard) navigator.clipboard.writeText(text);
+        }
+
         async function runCaimexJudge() {
             if (!DATA) return;
             toggleAiDrawer(true);
@@ -928,7 +1000,12 @@
                     return;
                 }
                 const json = await res.json();
-                out.textContent = `[AI Audit Analysis | ${json.model}]\n\n${json.analysis}`;
+                out.classList.remove("active");
+                toggleAiDrawer(false);
+                document.getElementById("aiModalTitle").textContent = "AI Forensic Audit Analysis";
+                document.getElementById("aiModalSub").textContent = (q ? `Query: "${q}" | ` : "") + `Model: ${json.model}`;
+                document.getElementById("aiModalBody").textContent = json.analysis;
+                document.getElementById("aiResultModal").classList.add("open");
             } catch (err) {
                 out.textContent = "Request failed: " + err.message;
             }
