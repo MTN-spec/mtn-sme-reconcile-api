@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SME Reconciliation Sprint | ZiG/USD Multi-Rail Engine</title>
+    <title>SME Reconciliation Sprint | Enterprise Finance</title>
     <style>
         :root {
-            --bg: #090d16;
-            --panel: #111827;
-            --panel-2: #161f32;
-            --border: #243047;
-            --text: #e5ecf6;
+            --bg: #070b14;
+            --panel: rgba(15, 22, 38, 0.88);
+            --panel-2: rgba(22, 32, 54, 0.92);
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #eef4fc;
             --muted: #94a3b8;
             --accent: #38bdf8;
             --accent-2: #6366f1;
@@ -23,22 +23,24 @@
             --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             font-family: var(--sans);
-            background: radial-gradient(circle at top right, #131c31 0%, var(--bg) 55%);
+            background:
+                radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 42%),
+                radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+                var(--bg);
             color: var(--text);
             min-height: 100vh;
+            font-variant-numeric: tabular-nums;
         }
 
         .shell {
             max-width: 1440px;
             margin: 0 auto;
-            padding: 20px 24px 48px;
+            padding: 14px 22px 72px;
         }
 
         .topbar {
@@ -46,48 +48,47 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border);
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
         }
 
         .brand h1 {
             margin: 0;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: -0.02em;
         }
 
         .brand p {
-            margin: 4px 0 0;
+            margin: 3px 0 0;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
         }
 
-        button,
-        .btn {
+        button {
             background: var(--panel-2);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 9px 14px;
+            padding: 8px 13px;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
-        button:hover {
-            border-color: var(--accent);
-            color: #fff;
-        }
+        button:hover { border-color: var(--accent); color: #fff; }
 
         .btn-primary {
             background: linear-gradient(135deg, #0284c7, #4f46e5);
@@ -95,28 +96,26 @@
             color: #fff;
         }
 
-        .btn-primary:hover {
-            filter: brightness(1.08);
-        }
+        .btn-primary:hover { filter: brightness(1.08); }
 
         .fx-banner {
-            margin-top: 16px;
+            margin-top: 10px;
             background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), rgba(99, 102, 241, 0.08));
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 12px 16px;
+            padding: 9px 14px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .fx-metrics {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
-            font-size: 13px;
+            gap: 18px;
+            font-size: 12px;
         }
 
         .fx-metrics span strong {
@@ -133,73 +132,74 @@
         }
 
         .fx-lookup input {
-            background: var(--bg);
+            background: rgba(7, 11, 20, 0.85);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 5px 8px;
+            padding: 4px 8px;
             font-family: var(--mono);
             font-size: 12px;
         }
 
         .kpi-grid {
-            margin-top: 16px;
+            margin-top: 10px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
         }
 
         .kpi {
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 14px 16px;
+            padding: 11px 14px;
         }
 
         .kpi .label {
-            font-size: 11px;
+            font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.07em;
             color: var(--muted);
+            font-weight: 600;
         }
 
         .kpi .val {
-            margin-top: 6px;
-            font-size: 22px;
+            margin-top: 4px;
+            font-size: 20px;
             font-weight: 700;
             font-family: var(--mono);
         }
 
         .kpi .sub {
-            margin-top: 4px;
-            font-size: 12px;
+            margin-top: 2px;
+            font-size: 11px;
             color: var(--muted);
         }
 
         .search-panel {
-            margin-top: 18px;
+            margin-top: 10px;
             background: var(--panel);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
+            border-radius: 10px;
+            padding: 10px 14px;
         }
 
         .search-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
         }
 
         .search-row input {
             flex: 1;
             min-width: 260px;
-            background: var(--bg);
+            background: rgba(7, 11, 20, 0.85);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 14px;
+            padding: 8px 12px;
+            font-size: 13px;
         }
 
         .search-row input:focus {
@@ -208,118 +208,98 @@
         }
 
         .trace-box {
-            margin-top: 12px;
+            margin-top: 10px;
             display: none;
             border-top: 1px solid var(--border);
-            padding-top: 12px;
+            padding-top: 10px;
         }
 
-        .trace-box.active {
-            display: block;
-        }
+        .trace-box.active { display: block; }
 
         .trace-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 10px;
         }
 
         .trace-card {
             background: var(--panel-2);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13px;
+            padding: 10px 12px;
+            font-size: 12px;
         }
 
         .trace-card h4 {
-            margin: 0 0 6px;
-            font-size: 13px;
+            margin: 0 0 5px;
+            font-size: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
 
         .badge {
             display: inline-block;
             padding: 2px 8px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             font-family: var(--mono);
             letter-spacing: 0.03em;
         }
 
-        .b-PAID {
-            background: rgba(16, 185, 129, 0.16);
-            color: #34d399;
-        }
-
-        .b-UNPAID,
-        .b-REVERSAL {
-            background: rgba(239, 68, 68, 0.16);
-            color: #f87171;
-        }
-
-        .b-UNDERPAID,
-        .b-OVERPAID,
-        .b-DUPLICATE {
-            background: rgba(245, 158, 11, 0.16);
-            color: #fbbf24;
-        }
-
-        .b-FEE,
-        .b-NO_INVOICE {
-            background: rgba(167, 139, 250, 0.16);
-            color: #c4b5fd;
-        }
-
-        .b-OUTGOING_EXPENSE {
-            background: rgba(148, 163, 184, 0.16);
-            color: #cbd5e1;
-        }
+        .b-PAID { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+        .b-UNPAID, .b-REVERSAL { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+        .b-UNDERPAID, .b-OVERPAID, .b-DUPLICATE { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+        .b-FEE, .b-NO_INVOICE { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+        .b-OUTGOING_EXPENSE { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
 
         .tabs {
-            margin-top: 18px;
+            margin-top: 12px;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .tab {
-            padding: 7px 12px;
+            padding: 6px 11px;
             font-size: 12px;
             border-radius: 8px;
             background: var(--panel);
             border: 1px solid var(--border);
             color: var(--muted);
             cursor: pointer;
+            transition: all 0.12s ease;
         }
 
+        .tab:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.45); }
+
         .tab.active {
-            background: var(--accent-2);
-            border-color: var(--accent-2);
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            border-color: transparent;
             color: #fff;
+            font-weight: 600;
         }
 
         .table-wrap {
-            margin-top: 12px;
+            margin-top: 10px;
             background: var(--panel);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: auto;
-            max-height: 520px;
+            max-height: calc(100vh - 365px);
+            min-height: 280px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            font-size: 12px;
         }
 
-        th,
-        td {
-            padding: 10px 12px;
+        th, td {
+            padding: 9px 11px;
             text-align: left;
             border-bottom: 1px solid var(--border);
             vertical-align: top;
@@ -328,98 +308,154 @@
         th {
             position: sticky;
             top: 0;
-            background: #0f1626;
+            background: #0d1424;
             color: var(--muted);
-            font-size: 11px;
+            font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             z-index: 2;
         }
 
-        tr:hover td {
-            background: rgba(56, 189, 248, 0.04);
-        }
-
-        .mono {
-            font-family: var(--mono);
-        }
-
-        .muted {
-            color: var(--muted);
-        }
+        tr:hover td { background: rgba(56, 189, 248, 0.05); }
+        .mono { font-family: var(--mono); }
+        .muted { color: var(--muted); }
 
         .upload-drawer {
-            margin-top: 14px;
+            margin-top: 10px;
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 14px 16px;
+            padding: 12px 14px;
             display: none;
         }
 
-        .upload-drawer.open {
-            display: block;
-        }
+        .upload-drawer.open { display: block; }
 
         .upload-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .upload-field label {
             display: block;
-            font-size: 12px;
+            font-size: 11px;
             color: var(--muted);
             margin-bottom: 4px;
         }
 
-        .upload-field input {
-            width: 100%;
-            font-size: 12px;
-            color: var(--text);
+        .upload-field input { width: 100%; font-size: 12px; color: var(--text); }
+
+        /* Floating AI Forensic Audit Assistant */
+        .ai-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 24px;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 32px rgba(2, 132, 199, 0.42);
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
 
-        .ai-panel {
-            margin-top: 18px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
+        .ai-fab:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .ai-drawer {
+            position: fixed;
+            bottom: 72px;
+            right: 24px;
+            z-index: 60;
+            width: min(470px, calc(100vw - 32px));
+            max-height: 74vh;
+            display: none;
+            flex-direction: column;
+            background: rgba(11, 17, 31, 0.92);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
         }
+
+        .ai-drawer.open { display: flex; }
+
+        .ai-drawer-head {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.7);
+        }
+
+        .ai-drawer-body {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+
+        .ai-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .ai-chip {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .ai-chip:hover { color: #fff; border-color: var(--accent); }
 
         .ai-controls {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
+            gap: 8px;
         }
 
         .ai-controls input {
-            background: var(--bg);
+            flex: 1;
+            background: rgba(7, 11, 20, 0.9);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 9px 12px;
-            font-size: 13px;
+            padding: 9px 11px;
+            font-size: 12px;
         }
 
+        .ai-controls input:focus { outline: none; border-color: var(--accent); }
+
         .ai-output {
-            margin-top: 12px;
-            background: var(--bg);
+            background: rgba(7, 11, 20, 0.82);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13px;
+            padding: 11px 12px;
+            font-size: 12px;
             line-height: 1.55;
             white-space: pre-wrap;
+            max-height: 36vh;
+            overflow-y: auto;
             display: none;
         }
 
-        .ai-output.active {
-            display: block;
-        }
+        .ai-output.active { display: block; }
     </style>
 </head>
 
@@ -428,14 +464,14 @@
         <div class="topbar">
             <div class="brand">
                 <h1>SME Reconciliation Sprint Engine</h1>
-                <p>Multi-rail Bank + Mobile Money reconciliation with daily ZiG/USD FX conversion and AI audit
-                    intelligence</p>
+                <p>Multi-rail Bank + Mobile Money reconciliation with daily ZiG/USD FX conversion and AI audit intelligence</p>
             </div>
             <div class="actions">
                 <span id="userBadge" class="mono muted" style="font-size:12px;"></span>
                 <button class="btn-primary" onclick="loadStage1()">Load Stage 1 Dataset</button>
                 <button onclick="toggleUpload()">Upload Custom Sheets</button>
-                <button onclick="exportProblemsCSV()">Export Problem List CSV</button>
+                <button onclick="exportProblemsCSV()">Export CSV</button>
+                <button onclick="toggleAiDrawer(true)">AI Audit</button>
                 <button onclick="logoutUser()">Sign Out</button>
             </div>
         </div>
@@ -464,7 +500,7 @@
 
         <div class="fx-banner">
             <div class="fx-metrics">
-                <span>Daily ZiG/USD Rates Loaded: <strong id="fxCount">-</strong></span>
+                <span>Daily ZiG/USD Rates: <strong id="fxCount">-</strong></span>
                 <span>Range: <strong id="fxRange">-</strong></span>
                 <span>Latest (<span id="fxLatestDate">-</span>): <strong id="fxLatest">-</strong> ZiG / 1 USD</span>
             </div>
@@ -497,19 +533,28 @@
                 <tbody id="tableBody"></tbody>
             </table>
         </div>
+    </div>
 
-        <div class="ai-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <div>
-                    <strong style="font-size:14px;">AI Forensic Audit Assistant</strong>
-                    <div class="muted" style="font-size:12px;">Query reconciled invoices, FX variances, duplicates, and
-                        reversals, or run an automated audit review.</div>
-                </div>
+    <!-- Floating AI Forensic Audit Assistant -->
+    <button class="ai-fab" onclick="toggleAiDrawer()">AI Forensic Audit</button>
+    <div id="aiDrawer" class="ai-drawer">
+        <div class="ai-drawer-head">
+            <div>
+                <strong style="font-size:13px;">AI Forensic Audit Assistant</strong>
+                <div class="muted" style="font-size:11px;">Live exception, FX variance, and duplicate analysis</div>
+            </div>
+            <button onclick="toggleAiDrawer(false)" style="padding:4px 9px; font-size:11px;">Close</button>
+        </div>
+        <div class="ai-drawer-body">
+            <div class="ai-chips">
+                <span class="ai-chip" onclick="quickPrompt('Which payments are duplicates and which originals do they match?')">Duplicates</span>
+                <span class="ai-chip" onclick="quickPrompt('Explain why INV-2026-1022 and INV-2026-1068 are overpaid with ZiG/USD rates.')">Overpaid ZiG</span>
+                <span class="ai-chip" onclick="quickPrompt('List all 4 reversed payments and confirm their invoice statuses.')">Reversals</span>
+                <span class="ai-chip" onclick="quickPrompt('')">Full Executive Audit</span>
             </div>
             <div class="ai-controls">
-                <input type="text" id="aiQuestion" style="flex:1; min-width:260px;"
-                    placeholder="Ask e.g. Why is INV-2026-1022 overpaid or which payments are duplicates?" />
-                <button class="btn-primary" onclick="runCaimexJudge()">Run Audit Query</button>
+                <input type="text" id="aiQuestion" placeholder="Ask about any invoice, payment, FX rate, or exception..." />
+                <button class="btn-primary" onclick="runCaimexJudge()">Run</button>
             </div>
             <div id="aiOutput" class="ai-output"></div>
         </div>
@@ -551,6 +596,17 @@
 
         function toggleUpload() {
             document.getElementById("uploadDrawer").classList.toggle("open");
+        }
+
+        function toggleAiDrawer(forceState) {
+            const el = document.getElementById("aiDrawer");
+            if (typeof forceState === "boolean") el.classList.toggle("open", forceState);
+            else el.classList.toggle("open");
+        }
+
+        function quickPrompt(text) {
+            document.getElementById("aiQuestion").value = text;
+            runCaimexJudge();
         }
 
         async function loadUserBadge() {
@@ -698,7 +754,6 @@
             if (!DATA) return;
             const q = document.getElementById("searchInput").value.trim().toLowerCase();
 
-            // Match Trace Box when user types a query
             const traceBox = document.getElementById("traceBox");
             const traceGrid = document.getElementById("traceGrid");
             if (q.length >= 2) {
@@ -724,20 +779,20 @@
                 invHits.forEach((i) => {
                     cards.push(`
             <div class="trace-card">
-              <h4><span>${esc(i.invoice_id)} — ${esc(i.customer_name)}</span><span class="badge b-${esc(i.status)}">${esc(i.status)}</span></h4>
+              <h4><span>${esc(i.invoice_id)} - ${esc(i.customer_name)}</span><span class="badge b-${esc(i.status)}">${esc(i.status)}</span></h4>
               <div class="muted">Date: ${esc(i.invoice_date)} | Original: ${fmtNum(i.original_amount)} ${esc(i.currency)} @ ${i.fx_rate.toFixed(4)} ZiG/USD = <strong>${fmtUSD(i.expected_usd)}</strong></div>
               <div style="margin-top:4px;">Paid: <strong>${fmtUSD(i.paid_usd)}</strong> | Balance: <strong>${fmtUSD(i.balance_usd)}</strong> | Payments: <span class="mono">${esc(i.matched_payments.join(", ") || "None")}</span></div>
-              <div style="margin-top:6px; font-size:12px; color:#cbd5e1;">${esc(i.match_why.join(" | ") || "No payments matched to this invoice.")}</div>
+              <div style="margin-top:5px; font-size:11px; color:#cbd5e1;">${esc(i.match_why.join(" | ") || "No payments matched to this invoice.")}</div>
             </div>
           `);
                 });
                 payHits.forEach((p) => {
                     cards.push(`
             <div class="trace-card">
-              <h4><span>${esc(p.payment_id)} (${esc(p.source)}) — ${esc(p.counterparty || p.description)}</span><span class="badge b-${esc(p.match_method === "NO_INVOICE" ? "NO_INVOICE" : p.kind === "RECEIPT" ? "PAID" : p.kind)}">${esc(p.match_method)}</span></h4>
+              <h4><span>${esc(p.payment_id)} (${esc(p.source)}) - ${esc(p.counterparty || p.description)}</span><span class="badge b-${esc(p.match_method === "NO_INVOICE" ? "NO_INVOICE" : p.kind === "RECEIPT" ? "PAID" : p.kind)}">${esc(p.match_method)}</span></h4>
               <div class="muted">Date: ${esc(p.date)} | Ref: ${esc(p.reference || "NONE")} | Amount: ${fmtNum(p.original_amount)} ${esc(p.currency)} @ ${p.fx_rate.toFixed(4)} = <strong>${fmtUSD(p.amount_usd)}</strong></div>
               <div style="margin-top:4px;">Matched Invoice: <strong class="mono">${esc(p.matched_invoice_id || "None")}</strong></div>
-              <div style="margin-top:6px; font-size:12px; color:#cbd5e1;">${esc(p.match_why || p.description)}</div>
+              <div style="margin-top:5px; font-size:11px; color:#cbd5e1;">${esc(p.match_why || p.description)}</div>
             </div>
           `);
                 });
@@ -753,7 +808,6 @@
                 traceBox.classList.remove("active");
             }
 
-            // Main Table
             const thead = document.getElementById("tableHead");
             const tbody = document.getElementById("tableBody");
             const matchesQ = (obj) => !q || JSON.stringify(obj).toLowerCase().includes(q);
@@ -772,7 +826,7 @@
               <td class="mono">${fmtUSD(i.expected_usd)}</td>
               <td class="mono">${fmtUSD(i.paid_usd)}</td>
               <td><span class="badge b-${esc(i.status)}">${esc(i.status)}</span></td>
-              <td style="font-size:12px;">${esc(i.matched_payments.join(", ") || "-")}<div class="muted">${esc(i.match_why.join(" | "))}</div></td>
+              <td style="font-size:11px;">${esc(i.matched_payments.join(", ") || "-")}<div class="muted">${esc(i.match_why.join(" | "))}</div></td>
             </tr>`
                     )
                     .join("");
@@ -791,7 +845,7 @@
               <td class="mono">${p.fx_rate.toFixed(4)}</td>
               <td class="mono">${fmtUSD(p.amount_usd)}</td>
               <td><span class="badge b-${esc(p.kind === "RECEIPT" ? (p.is_duplicate ? "DUPLICATE" : p.is_reversed ? "REVERSAL" : p.match_method === "NO_INVOICE" ? "NO_INVOICE" : "PAID") : p.kind)}">${esc(p.kind)} / ${esc(p.match_method)}</span></td>
-              <td style="font-size:12px;"><strong class="mono">${esc(p.matched_invoice_id || "-")}</strong><div class="muted">${esc(p.match_why)}</div></td>
+              <td style="font-size:11px;"><strong class="mono">${esc(p.matched_invoice_id || "-")}</strong><div class="muted">${esc(p.match_why)}</div></td>
             </tr>`
                     )
                     .join("");
@@ -821,7 +875,7 @@
               <td class="mono">${Number(p.fx_rate).toFixed(4)}</td>
               <td class="mono">${fmtUSD(p.amount_usd)}</td>
               <td class="mono">${esc(p.linked_ids)}</td>
-              <td style="font-size:12px;">${esc(p.reason)}</td>
+              <td style="font-size:11px;">${esc(p.reason)}</td>
             </tr>`
                     )
                     .join("");
@@ -846,6 +900,7 @@
 
         async function runCaimexJudge() {
             if (!DATA) return;
+            toggleAiDrawer(true);
             const out = document.getElementById("aiOutput");
             out.classList.add("active");
             out.textContent = "Running AI forensic audit...";
@@ -880,9 +935,9 @@
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-      loadUserBadge();
-      loadStage1();
-    });
+            loadUserBadge();
+            loadStage1();
+        });
     </script>
 </body>
 
