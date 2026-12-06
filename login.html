@@ -6,14 +6,14 @@
   <title>Sign In | SME Reconciliation Sprint</title>
   <style>
     :root {
-      --bg: #090d16;
-      --panel: #111827;
-      --panel-2: #161f32;
-      --border: #243047;
-      --text: #e5ecf6;
-      --muted: #94a3b8;
+      --bg: #070b14;
+      --glass: rgba(12, 18, 32, 0.72);
+      --glass-border: rgba(56, 189, 248, 0.24);
+      --input-bg: rgba(7, 11, 20, 0.75);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #eef4fc;
+      --muted: #a6b4c8;
       --accent: #38bdf8;
-      --danger: #ef4444;
       --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -21,28 +21,67 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      background: radial-gradient(circle at top right, #131c31 0%, var(--bg) 60%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--bg) url("/static/hero_transport.png") center/cover no-repeat;
+    }
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) contrast(1.05) brightness(0.68);
+      transform: scale(1.03);
+      animation: videoFadeIn 1.4s ease-out forwards;
+    }
+    .bg-fade {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(9, 13, 22, 0.28) 0%, rgba(7, 11, 20, 0.82) 72%, rgba(7, 11, 20, 0.96) 100%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.55) 0%, rgba(7, 11, 20, 0.25) 45%, rgba(7, 11, 20, 0.88) 100%);
+      pointer-events: none;
+    }
+    @keyframes videoFadeIn {
+      from { opacity: 0; transform: scale(1.06); }
+      to { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .card {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 420px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-width: 430px;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: cardRise 0.65s ease-out forwards;
     }
     .badge {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 8px;
@@ -50,15 +89,15 @@
     }
     h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
     p.sub {
-      margin: 6px 0 20px;
+      margin: 6px 0 22px;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     label {
       display: block;
@@ -69,61 +108,54 @@
     }
     input {
       width: 100%;
-      background: var(--bg);
+      background: var(--input-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: 9px;
+      padding: 11px 13px;
       font-size: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus {
       outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
     button {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      transition: all 0.15s ease;
-    }
-    button:hover { border-color: var(--accent); color: #fff; }
-    .btn-primary {
+      border: 1px solid transparent;
       background: linear-gradient(135deg, #0284c7, #4f46e5);
-      border-color: transparent;
       color: #fff;
-      margin-bottom: 10px;
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
+    button:hover { filter: brightness(1.1); transform: translateY(-1px); }
     .error {
       display: none;
       margin-bottom: 14px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
       font-size: 12px;
     }
     .error.active { display: block; }
-    .creds {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--mono);
-      line-height: 1.5;
-    }
   </style>
 </head>
 <body>
+  <div class="bg-video-wrap">
+    <video class="bg-video" autoplay muted loop playsinline poster="/static/hero_transport.png">
+      <source src="/static/hero_video.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="bg-fade"></div>
+
   <div class="card">
     <div class="badge">MTN-SPEC | CAIMEX Stage 1</div>
     <h1>SME Reconciliation Sprint</h1>
@@ -138,7 +170,7 @@
       <label for="password">Password</label>
       <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
 
-      <button type="submit" class="btn-primary">Sign In</button>
+      <button type="submit">Sign In</button>
     </form>
   </div>
 
