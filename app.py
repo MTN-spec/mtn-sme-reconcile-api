@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
+from db import get_db_stats, ingest_csvs, init_db, list_runs, save_reconciliation_run
 from reconcile_engine import reconcile_stage1
 
 app = FastAPI(title="SME Reconciliation Sprint Engine", version="2.0.0")
@@ -31,6 +32,7 @@ STAGE1_REPO_DIR = (
     / "Stage1-SME-Reconciliation-Sprint"
 )
 STAGE1_DIR = LOCAL_DATA_DIR if LOCAL_DATA_DIR.exists() else STAGE1_REPO_DIR
+DB_PATH = BASE_DIR / "reconciliation.db"
 CAIMEX_API_BASE = os.getenv("CAIMEX_API_BASE", "https://api.caimex.ai/v1")
 CAIMEX_API_KEY = os.getenv("CAIMEX_API_KEY", "")
 
@@ -63,6 +65,30 @@ def _decode_b64(payload: FilePayload) -> bytes:
     return base64.b64decode(raw)
 
 
+@app.on_event("startup")
+def startup_seed_db() -> None:
+    init_db(DB_PATH)
+    stats = get_db_stats(DB_PATH)
+    if stats["invoices_raw"] == 0 and STAGE1_DIR.exists():
+        inv_p = STAGE1_DIR / "invoices.csv"
+        bank_p = STAGE1_DIR / "bank_statement.csv"
+        momo_p = STAGE1_DIR / "mobile_money_statement.csv"
+        rates_p = STAGE1_DIR / "zig_usd_rates.csv"
+        if inv_p.exists() and bank_p.exists() and momo_p.exists() and rates_p.exists():
+            inv_b = inv_p.read_bytes()
+            bank_b = bank_p.read_bytes()
+            momo_b = momo_p.read_bytes()
+            rates_b = rates_p.read_bytes()
+            ingest_csvs(DB_PATH, inv_b, bank_b, momo_b, rates_b)
+            res = reconcile_stage1(
+                inv_b, "invoices.csv",
+                bank_b, "bank_statement.csv",
+                momo_b, "mobile_money_statement.csv",
+                rates_b, "zig_usd_rates.csv",
+            )
+            save_reconciliation_run(DB_PATH, "stage1-auto-seed", res)
+
+
 @app.get("/", response_class=HTMLResponse)
 def serve_ui() -> str:
     return (BASE_DIR / "index.html").read_text(encoding="utf-8")
@@ -74,7 +100,18 @@ def health() -> Dict[str, Any]:
         "status": "ok",
         "stage1_available": STAGE1_DIR.exists(),
         "caimex_configured": bool(CAIMEX_API_KEY),
+        "db_stats": get_db_stats(DB_PATH),
     }
+
+
+@app.get("/api/db/stats")
+def db_stats() -> Dict[str, int]:
+    return get_db_stats(DB_PATH)
+
+
+@app.get("/api/db/runs")
+def db_runs() -> list[Dict[str, Any]]:
+    return list_runs(DB_PATH)
 
 
 @app.get("/api/reconcile/stage1-auto")
@@ -106,16 +143,24 @@ def reconcile_stage1_auto() -> Dict[str, Any]:
 @app.post("/api/reconcile/run")
 def run_reconcile(req: ReconcileRequest) -> Dict[str, Any]:
     try:
-        return reconcile_stage1(
-            _decode_b64(req.invoices),
+        inv_b = _decode_b64(req.invoices)
+        bank_b = _decode_b64(req.bank)
+        momo_b = _decode_b64(req.momo)
+        rates_b = _decode_b64(req.rates)
+        res = reconcile_stage1(
+            inv_b,
             req.invoices.filename,
-            _decode_b64(req.bank),
+            bank_b,
             req.bank.filename,
-            _decode_b64(req.momo),
+            momo_b,
             req.momo.filename,
-            _decode_b64(req.rates),
+            rates_b,
             req.rates.filename,
         )
+        if req.invoices.filename.lower().endswith(".csv"):
+            ingest_csvs(DB_PATH, inv_b, bank_b, momo_b, rates_b)
+        save_reconciliation_run(DB_PATH, f"upload:{req.invoices.filename}", res)
+        return res
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Reconciliation failed: {exc}") from exc
 
