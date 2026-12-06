@@ -1,16 +1,28 @@
 import base64
+import hashlib
+import hmac
 import json
 import os
+import secrets
+import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 import requests
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 
-from db import get_db_stats, ingest_csvs, init_db, list_runs, save_reconciliation_run
+from db import (
+    authenticate_user,
+    get_db_stats,
+    ingest_csvs,
+    init_db,
+    list_runs,
+    save_reconciliation_run,
+    seed_default_users,
+)
 from reconcile_engine import reconcile_stage1
 
 app = FastAPI(title="SME Reconciliation Sprint Engine", version="2.0.0")
@@ -35,6 +47,51 @@ STAGE1_DIR = LOCAL_DATA_DIR if LOCAL_DATA_DIR.exists() else STAGE1_REPO_DIR
 DB_PATH = BASE_DIR / "reconciliation.db"
 CAIMEX_API_BASE = os.getenv("CAIMEX_API_BASE", "https://api.caimex.ai/v1")
 CAIMEX_API_KEY = os.getenv("CAIMEX_API_KEY", "")
+AUTH_SECRET = os.getenv("AUTH_SECRET") or hashlib.sha256(
+    (os.getenv("CAIMEX_API_KEY", "") + "|mtn-sme-reconcile-session").encode("utf-8")
+).hexdigest()
+SESSION_COOKIE = "mtn_recon_session"
+SESSION_TTL_SEC = 60 * 60 * 12
+
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+def _sign_session(user: Dict[str, str]) -> str:
+    payload = {
+        "username": user["username"],
+        "role": user["role"],
+        "full_name": user["full_name"],
+        "exp": int(time.time()) + SESSION_TTL_SEC,
+    }
+    raw = base64.urlsafe_b64encode(json.dumps(payload).encode("utf-8")).decode("ascii")
+    sig = hmac.new(AUTH_SECRET.encode("utf-8"), raw.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{raw}.{sig}"
+
+
+def _verify_session(token: Optional[str]) -> Optional[Dict[str, Any]]:
+    if not token or "." not in token:
+        return None
+    try:
+        raw, sig = token.split(".", 1)
+        expected = hmac.new(AUTH_SECRET.encode("utf-8"), raw.encode("ascii"), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, expected):
+            return None
+        payload = json.loads(base64.urlsafe_b64decode(raw.encode("ascii")).decode("utf-8"))
+        if int(payload.get("exp", 0)) < int(time.time()):
+            return None
+        return payload
+    except Exception:
+        return None
+
+
+def require_user(request: Request) -> Dict[str, Any]:
+    user = _verify_session(request.cookies.get(SESSION_COOKIE))
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    return user
 
 
 class FilePayload(BaseModel):
@@ -68,6 +125,7 @@ def _decode_b64(payload: FilePayload) -> bytes:
 @app.on_event("startup")
 def startup_seed_db() -> None:
     init_db(DB_PATH)
+    seed_default_users(DB_PATH)
     stats = get_db_stats(DB_PATH)
     if stats["invoices_raw"] == 0 and STAGE1_DIR.exists():
         inv_p = STAGE1_DIR / "invoices.csv"
@@ -89,8 +147,45 @@ def startup_seed_db() -> None:
             save_reconciliation_run(DB_PATH, "stage1-auto-seed", res)
 
 
+@app.get("/login", response_class=HTMLResponse)
+def serve_login(request: Request):
+    if _verify_session(request.cookies.get(SESSION_COOKIE)):
+        return RedirectResponse(url="/", status_code=302)
+    return (BASE_DIR / "login.html").read_text(encoding="utf-8")
+
+
+@app.post("/api/auth/login")
+def api_login(req: LoginRequest, response: Response) -> Dict[str, Any]:
+    seed_default_users(DB_PATH)
+    user = authenticate_user(DB_PATH, req.username, req.password)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid username or password")
+    token = _sign_session(user)
+    response.set_cookie(
+        key=SESSION_COOKIE,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        max_age=SESSION_TTL_SEC,
+    )
+    return {"status": "ok", "user": user}
+
+
+@app.post("/api/auth/logout")
+def api_logout(response: Response) -> Dict[str, str]:
+    response.delete_cookie(key=SESSION_COOKIE)
+    return {"status": "logged_out"}
+
+
+@app.get("/api/auth/me")
+def api_me(user: Dict[str, Any] = Depends(require_user)) -> Dict[str, Any]:
+    return {"username": user["username"], "role": user["role"], "full_name": user["full_name"]}
+
+
 @app.get("/", response_class=HTMLResponse)
-def serve_ui() -> str:
+def serve_ui(request: Request):
+    if not _verify_session(request.cookies.get(SESSION_COOKIE)):
+        return RedirectResponse(url="/login", status_code=302)
     return (BASE_DIR / "index.html").read_text(encoding="utf-8")
 
 
@@ -100,22 +195,23 @@ def health() -> Dict[str, Any]:
         "status": "ok",
         "stage1_available": STAGE1_DIR.exists(),
         "caimex_configured": bool(CAIMEX_API_KEY),
+        "auth_enabled": True,
         "db_stats": get_db_stats(DB_PATH),
     }
 
 
 @app.get("/api/db/stats")
-def db_stats() -> Dict[str, int]:
+def db_stats(user: Dict[str, Any] = Depends(require_user)) -> Dict[str, int]:
     return get_db_stats(DB_PATH)
 
 
 @app.get("/api/db/runs")
-def db_runs() -> list[Dict[str, Any]]:
+def db_runs(user: Dict[str, Any] = Depends(require_user)) -> list[Dict[str, Any]]:
     return list_runs(DB_PATH)
 
 
 @app.get("/api/reconcile/stage1-auto")
-def reconcile_stage1_auto() -> Dict[str, Any]:
+def reconcile_stage1_auto(user: Dict[str, Any] = Depends(require_user)) -> Dict[str, Any]:
     required = {
         "invoices": STAGE1_DIR / "invoices.csv",
         "bank": STAGE1_DIR / "bank_statement.csv",
@@ -141,7 +237,7 @@ def reconcile_stage1_auto() -> Dict[str, Any]:
 
 
 @app.post("/api/reconcile/run")
-def run_reconcile(req: ReconcileRequest) -> Dict[str, Any]:
+def run_reconcile(req: ReconcileRequest, user: Dict[str, Any] = Depends(require_user)) -> Dict[str, Any]:
     try:
         inv_b = _decode_b64(req.invoices)
         bank_b = _decode_b64(req.bank)
@@ -166,7 +262,7 @@ def run_reconcile(req: ReconcileRequest) -> Dict[str, Any]:
 
 
 @app.post("/api/reconcile/caimex-judge")
-def caimex_judge(req: JudgeRequest) -> Dict[str, Any]:
+def caimex_judge(req: JudgeRequest, user: Dict[str, Any] = Depends(require_user)) -> Dict[str, Any]:
     key = (req.api_key or CAIMEX_API_KEY).strip()
     if not key:
         raise HTTPException(

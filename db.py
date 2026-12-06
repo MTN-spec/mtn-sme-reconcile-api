@@ -7,12 +7,15 @@ zig_usd_rates) plus reconciliation runs and flagged problems.
 from __future__ import annotations
 
 import csv
+import hashlib
+import hmac
 import io
 import json
+import secrets
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 
 def _connect(db_path: Path) -> sqlite3.Connection:
@@ -78,8 +81,64 @@ def init_db(db_path: Path) -> None:
                 reason TEXT,
                 FOREIGN KEY (run_id) REFERENCES reconciliation_runs(run_id)
             );
+            CREATE TABLE IF NOT EXISTS users (
+                username TEXT PRIMARY KEY,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL,
+                full_name TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
             """
         )
+
+
+def _hash_password(password: str, salt: Optional[str] = None) -> str:
+    s = salt or secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), s.encode("utf-8"), 100_000)
+    return f"{s}${dk.hex()}"
+
+
+def _verify_password(password: str, stored_hash: str) -> bool:
+    try:
+        salt, hex_dk = stored_hash.split("$", 1)
+        expected = _hash_password(password, salt)
+        return hmac.compare_digest(expected, stored_hash)
+    except Exception:
+        return False
+
+
+def seed_default_users(db_path: Path) -> None:
+    init_db(db_path)
+    now = datetime.now(timezone.utc).isoformat()
+    defaults = [
+        ("admin", "Admin@2026", "admin", "SME Finance Admin"),
+        ("judge", "Judge@2026", "judge", "CAIMEx Demo Judge"),
+    ]
+    with _connect(db_path) as conn:
+        for username, pwd, role, full_name in defaults:
+            existing = conn.execute("SELECT username FROM users WHERE username = ?", (username,)).fetchone()
+            if not existing:
+                conn.execute(
+                    "INSERT INTO users (username, password_hash, role, full_name, created_at) VALUES (?, ?, ?, ?, ?)",
+                    (username, _hash_password(pwd), role, full_name, now),
+                )
+
+
+def authenticate_user(db_path: Path, username: str, password: str) -> Optional[Dict[str, str]]:
+    if not db_path.exists():
+        return None
+    with _connect(db_path) as conn:
+        row = conn.execute(
+            "SELECT username, password_hash, role, full_name FROM users WHERE username = ?",
+            (username.strip().lower(),),
+        ).fetchone()
+        if not row or not _verify_password(password, row["password_hash"]):
+            return None
+        return {
+            "username": row["username"],
+            "role": row["role"],
+            "full_name": row["full_name"],
+        }
 
 
 def _to_float_or_none(v: Any) -> float | None:

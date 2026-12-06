@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | SME Reconciliation Sprint</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-2: #161f32;
+      --border: #243047;
+      --text: #e5ecf6;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #131c31 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-family: var(--mono);
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    p.sub {
+      margin: 6px 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 12px;
+    }
+    .error.active { display: block; }
+    .creds {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">MTN-SPEC | CAIMEX Stage 1</div>
+    <h1>SME Reconciliation Sprint</h1>
+    <p class="sub">Sign in to access financial statements, ZiG/USD reconciliation traces, and CAIMEx forensic judgement.</p>
+
+    <div id="errBox" class="error"></div>
+
+    <form onsubmit="handleLogin(event)">
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="admin or judge" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+
+    <button type="button" onclick="demoJudgeLogin()">1-Click Demo Judge Sign-In</button>
+
+    <div class="creds">
+      Demo Accounts:<br />
+      - Judge: judge / Judge@2026<br />
+      - Admin: admin / Admin@2026
+    </div>
+  </div>
+
+  <script>
+    async function submitCredentials(username, password) {
+      const err = document.getElementById("errBox");
+      err.classList.remove("active");
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          err.textContent = data.detail || "Invalid username or password.";
+          err.classList.add("active");
+          return;
+        }
+        window.location.href = "/";
+      } catch (e) {
+        err.textContent = "Login request failed: " + e.message;
+        err.classList.add("active");
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      submitCredentials(
+        document.getElementById("username").value.trim(),
+        document.getElementById("password").value
+      );
+    }
+
+    function demoJudgeLogin() {
+      submitCredentials("judge", "Judge@2026");
+    }
+  </script>
+</body>
+</html>
