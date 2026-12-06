@@ -428,8 +428,8 @@
         <div class="topbar">
             <div class="brand">
                 <h1>SME Reconciliation Sprint Engine</h1>
-                <p>Multi-rail Bank + Mobile Money reconciliation with daily ZiG/USD FX conversion and CAIMEx audit
-                    judgement</p>
+                <p>Multi-rail Bank + Mobile Money reconciliation with daily ZiG/USD FX conversion and AI audit
+                    intelligence</p>
             </div>
             <div class="actions">
                 <span id="userBadge" class="mono muted" style="font-size:12px;"></span>
@@ -501,17 +501,15 @@
         <div class="ai-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <div>
-                    <strong style="font-size:14px;">CAIMEx Forensic Judgement (caimex/auto)</strong>
-                    <div class="muted" style="font-size:12px;">Ask a judge question or run an automated audit review on
-                        exceptions, FX variances, and duplicates.</div>
+                    <strong style="font-size:14px;">AI Forensic Audit Assistant</strong>
+                    <div class="muted" style="font-size:12px;">Query reconciled invoices, FX variances, duplicates, and
+                        reversals, or run an automated audit review.</div>
                 </div>
             </div>
             <div class="ai-controls">
                 <input type="text" id="aiQuestion" style="flex:1; min-width:260px;"
                     placeholder="Ask e.g. Why is INV-2026-1022 overpaid or which payments are duplicates?" />
-                <input type="password" id="aiKey" style="width:230px;"
-                    placeholder="CAIMEx API Key (optional if env set)" />
-                <button class="btn-primary" onclick="runCaimexJudge()">Ask CAIMEx Judge</button>
+                <button class="btn-primary" onclick="runCaimexJudge()">Run Audit Query</button>
             </div>
             <div id="aiOutput" class="ai-output"></div>
         </div>
@@ -850,10 +848,9 @@
             if (!DATA) return;
             const out = document.getElementById("aiOutput");
             out.classList.add("active");
-            out.textContent = "Querying CAIMEx (caimex/auto)...";
+            out.textContent = "Running AI forensic audit...";
 
             const q = document.getElementById("aiQuestion").value.trim();
-            const key = document.getElementById("aiKey").value.trim();
             const ql = q.toLowerCase();
             const filteredInv = ql ? DATA.invoices.filter((i) => JSON.stringify(i).toLowerCase().includes(ql)) : DATA.invoices;
             const filteredPay = ql ? DATA.payments.filter((p) => JSON.stringify(p).toLowerCase().includes(ql)) : DATA.payments;
@@ -868,15 +865,15 @@
                         problems: DATA.problems,
                         sample_invoices: filteredInv.slice(0, 15),
                         sample_payments: filteredPay.slice(0, 15),
-                        api_key: key || null,
+                        api_key: null,
                     }),
                 });
                 if (!res.ok) {
-                    out.textContent = "CAIMEx Error: " + (await res.text());
+                    out.textContent = "Audit Service Error: " + (await res.text());
                     return;
                 }
                 const json = await res.json();
-                out.textContent = `[Model: ${json.model}]\n\n${json.analysis}`;
+                out.textContent = `[AI Audit Analysis | ${json.model}]\n\n${json.analysis}`;
             } catch (err) {
                 out.textContent = "Request failed: " + err.message;
             }
